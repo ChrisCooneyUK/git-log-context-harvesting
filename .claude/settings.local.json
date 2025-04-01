@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(node /tmp/gh/run.mjs)",
+      "Bash(git -C /Users/chriscooney/Projects/complex-git-history log --oneline)",
+      "Bash(git -C /Users/chriscooney/Projects/complex-git-history rev-list --count HEAD)",
+      "Bash(rm -rf .git data __tests__ src)",
+      "Bash(git init *)",
+      "Bash(git config *)"
+    ]
+  }
+}
