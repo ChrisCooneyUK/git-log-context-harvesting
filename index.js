@@ -21,6 +21,12 @@ app.get("/games", (req, res) => {
   res.json(games);
 });
 
+app.get("/games/:id", (req, res) => {
+  const game = games.find(g => g.id === parseInt(req.params.id));
+  if (!game) return res.status(404).send("not found");
+  res.json(game);
+});
+
 app.post("/games", (req, res) => {
   const game = { id: games.length + 1, name: req.body.name };
   games.push(game);
