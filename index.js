@@ -21,6 +21,9 @@ app.get("/games/:id", (req, res) => {
 });
 
 app.post("/games", (req, res) => {
+  if (!req.body.name || typeof req.body.name !== "string") {
+    return res.status(400).json({ error: "name is required" });
+  }
   const game = { id: games.length + 1, name: req.body.name };
   games.push(game);
   res.status(201).json(game);
