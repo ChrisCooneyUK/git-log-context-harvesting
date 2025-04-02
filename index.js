@@ -11,12 +11,20 @@ const games = [
   { id: 6, name: "Wingspan" }
 ];
 
+app.use(express.json());
+
 app.get("/", (req, res) => {
   res.send("game night, baby");
 });
 
 app.get("/games", (req, res) => {
   res.json(games);
+});
+
+app.post("/games", (req, res) => {
+  const game = { id: games.length + 1, name: req.body.name };
+  games.push(game);
+  res.status(201).json(game);
 });
 
 app.listen(port, () => {
