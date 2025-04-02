@@ -33,6 +33,13 @@ app.post("/games", (req, res) => {
   res.status(201).json(game);
 });
 
+app.delete("/games/:id", (req, res) => {
+  const i = games.findIndex(g => g.id === parseInt(req.params.id));
+  if (i === -1) return res.status(404).send("not found");
+  games.splice(i, 1);
+  res.status(204).end();
+});
+
 app.listen(port, () => {
   console.log("listening on " + port);
 });
