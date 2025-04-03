@@ -7,7 +7,7 @@ const games = require("./games");
 
 app.use(express.json());
 
-app.get("/", (req, res) => {
+app.get("/", (_req, res) => {
   res.send("game night, baby");
 });
 
