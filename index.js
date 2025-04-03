@@ -3,7 +3,7 @@ const express = require("express");
 const app = express();
 const port = process.env.PORT || 3000;
 
-const games = require("./games");
+const games = require("./gameStore");
 
 app.use(express.json());
 
