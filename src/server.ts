@@ -1,27 +1,27 @@
-require("dotenv").config();
-const express = require("express");
+import "dotenv/config";
+import express, { Request, Response } from "express";
+import games from "./gameStore";
+
 const app = express();
 const port = process.env.PORT || 3000;
 
-const games = require("./gameStore");
-
 app.use(express.json());
 
-app.get("/", (_req, res) => {
+app.get("/", (_req: Request, res: Response) => {
   res.send("game night, baby");
 });
 
-app.get("/games", (req, res) => {
+app.get("/games", (_req: Request, res: Response) => {
   res.json(games);
 });
 
-app.get("/games/:id", (req, res) => {
-  const game = games.find(g => g.id === parseInt(req.params.id));
+app.get("/games/:id", (req: Request, res: Response) => {
+  const game = games.find((g) => g.id === parseInt(req.params.id));
   if (!game) return res.status(404).send("not found");
   res.json(game);
 });
 
-app.post("/games", (req, res) => {
+app.post("/games", (req: Request, res: Response) => {
   if (!req.body.name || typeof req.body.name !== "string") {
     return res.status(400).json({ error: "name is required" });
   }
@@ -30,8 +30,8 @@ app.post("/games", (req, res) => {
   res.status(201).json(game);
 });
 
-app.delete("/games/:id", (req, res) => {
-  const i = games.findIndex(g => g.id === parseInt(req.params.id));
+app.delete("/games/:id", (req: Request, res: Response) => {
+  const i = games.findIndex((g) => g.id === parseInt(req.params.id));
   if (i === -1) return res.status(404).send("not found");
   games.splice(i, 1);
   res.status(204).end();
