@@ -43,6 +43,10 @@ app.delete("/games/:id", (req: Request, res: Response) => {
   res.status(204).end();
 });
 
+app.use((_req: Request, res: Response) => {
+  res.status(404).json({ error: "not found" });
+});
+
 app.use((err: Error, _req: Request, res: Response, _next: any) => {
   logger.error(err);
   res.status(500).json({ error: "internal" });
