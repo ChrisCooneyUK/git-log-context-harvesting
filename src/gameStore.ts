@@ -1,12 +1,14 @@
+import fs from "node:fs";
+import path from "node:path";
 import { Game } from "./types";
 
-const games: Game[] = [
-  { id: 1, name: "Catan" },
-  { id: 2, name: "Carcassonne" },
-  { id: 3, name: "Ticket to Ride" },
-  { id: 4, name: "Pandemic" },
-  { id: 5, name: "Codenames" },
-  { id: 6, name: "Wingspan" }
-];
+const DATA_FILE = path.join(__dirname, "..", "data", "games.json");
 
-export default games;
+export function loadGames(): Game[] {
+  const raw = fs.readFileSync(DATA_FILE, "utf8");
+  return JSON.parse(raw);
+}
+
+export function saveGames(games: Game[]): void {
+  fs.writeFileSync(DATA_FILE, JSON.stringify(games, null, 2));
+}
