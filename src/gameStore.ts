@@ -1,4 +1,6 @@
-const games = [
+import { Game } from "./types";
+
+const games: Game[] = [
   { id: 1, name: "Catan" },
   { id: 2, name: "Carcassonne" },
   { id: 3, name: "Ticket to Ride" },
@@ -7,4 +9,4 @@ const games = [
   { id: 6, name: "Wingspan" }
 ];
 
-module.exports = games;
+export default games;
