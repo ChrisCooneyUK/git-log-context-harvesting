@@ -43,6 +43,11 @@ app.delete("/games/:id", (req: Request, res: Response) => {
   res.status(204).end();
 });
 
+app.use((err: Error, _req: Request, res: Response, _next: any) => {
+  logger.error(err);
+  res.status(500).json({ error: "internal" });
+});
+
 app.listen(port, () => {
   logger.info(`listening on ${port}`);
 });
