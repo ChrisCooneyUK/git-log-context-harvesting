@@ -3,12 +3,14 @@ import express, { Request, Response } from "express";
 import { loadGames, saveGames } from "./gameStore";
 import * as logger from "./logger";
 import { requestId } from "./middleware/requestId";
+import { logRequest } from "./middleware/log";
 
 const app = express();
 const port = process.env.PORT || 3000;
 
 app.use(express.json());
 app.use(requestId);
+app.use(logRequest);
 
 app.get("/", (_req: Request, res: Response) => {
   res.send("game night, baby");
