@@ -1,6 +1,7 @@
 import "dotenv/config";
 import express, { Request, Response } from "express";
 import { loadGames, saveGames } from "./gameStore";
+import * as logger from "./logger";
 
 const app = express();
 const port = process.env.PORT || 3000;
@@ -43,5 +44,5 @@ app.delete("/games/:id", (req: Request, res: Response) => {
 });
 
 app.listen(port, () => {
-  console.log(`listening on ${port}`);
+  logger.info(`listening on ${port}`);
 });
