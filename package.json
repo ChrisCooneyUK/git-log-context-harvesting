@@ -2,11 +2,12 @@
   "name": "gamenight",
   "version": "0.0.1",
   "private": true,
-  "main": "index.js",
+  "main": "dist/server.js",
   "scripts": {
-    "start": "node index.js",
-    "dev": "nodemon index.js",
-    "test": "jest"
+    "start": "node dist/server.js",
+    "dev": "ts-node-dev src/server.ts",
+    "test": "jest",
+    "build": "tsc"
   },
   "dependencies": {
     "express": "^4.19.0",
