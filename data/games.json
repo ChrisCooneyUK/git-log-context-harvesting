@@ -1,26 +1,32 @@
 [
   {
     "id": 1,
-    "name": "Catan"
+    "name": "Catan",
+    "createdAt": "2025-01-15T10:00:00.000Z"
   },
   {
     "id": 2,
-    "name": "Carcassonne"
+    "name": "Carcassonne",
+    "createdAt": "2025-01-15T10:00:00.000Z"
   },
   {
     "id": 3,
-    "name": "Ticket to Ride"
+    "name": "Ticket to Ride",
+    "createdAt": "2025-01-15T10:00:00.000Z"
   },
   {
     "id": 4,
-    "name": "Pandemic"
+    "name": "Pandemic",
+    "createdAt": "2025-01-15T10:00:00.000Z"
   },
   {
     "id": 5,
-    "name": "Codenames"
+    "name": "Codenames",
+    "createdAt": "2025-01-15T10:00:00.000Z"
   },
   {
     "id": 6,
-    "name": "Wingspan"
+    "name": "Wingspan",
+    "createdAt": "2025-01-15T10:00:00.000Z"
   }
 ]
