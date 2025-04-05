@@ -6,6 +6,13 @@ A small service for tracking the board games we play at game night.
 
 ```
 npm install
+npm run dev
+```
+
+## Build
+
+```
+npm run build
 npm start
 ```
 
