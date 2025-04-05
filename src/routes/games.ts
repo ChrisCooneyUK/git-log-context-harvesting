@@ -1,4 +1,5 @@
 import { Router, Request, Response } from "express";
+import { StatusCodes } from "http-status-codes";
 import { loadGames, saveGames } from "../gameStore";
 import { nextId } from "../lib/id";
 
@@ -11,25 +12,25 @@ router.get("/", (_req: Request, res: Response) => {
 router.get("/:id", (req: Request, res: Response) => {
   const games = loadGames();
   const game = games.find((g) => g.id === parseInt(req.params.id));
-  if (!game) return res.status(404).send("not found");
+  if (!game) return res.status(StatusCodes.NOT_FOUND).send("not found");
   res.json(game);
 });
 
 router.post("/", (req: Request, res: Response) => {
   if (!req.body.name || typeof req.body.name !== "string") {
-    return res.status(400).json({ error: "name is required" });
+    return res.status(StatusCodes.BAD_REQUEST).json({ error: "name is required" });
   }
   const games = loadGames();
   const game = { id: nextId(), name: req.body.name, createdAt: new Date().toISOString() };
   games.push(game);
   saveGames(games);
-  res.status(201).json(game);
+  res.status(StatusCodes.CREATED).json(game);
 });
 
 router.put("/:id", (req: Request, res: Response) => {
   const games = loadGames();
   const i = games.findIndex((g) => g.id === parseInt(req.params.id));
-  if (i === -1) return res.status(404).send("not found");
+  if (i === -1) return res.status(StatusCodes.NOT_FOUND).send("not found");
   games[i].name = req.body.name ?? games[i].name;
   saveGames(games);
   res.json(games[i]);
@@ -38,10 +39,10 @@ router.put("/:id", (req: Request, res: Response) => {
 router.delete("/:id", (req: Request, res: Response) => {
   const games = loadGames();
   const i = games.findIndex((g) => g.id === parseInt(req.params.id));
-  if (i === -1) return res.status(404).send("not found");
+  if (i === -1) return res.status(StatusCodes.NOT_FOUND).send("not found");
   games.splice(i, 1);
   saveGames(games);
-  res.status(204).end();
+  res.status(StatusCodes.NO_CONTENT).end();
 });
 
 export default router;
