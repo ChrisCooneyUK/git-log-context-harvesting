@@ -1,5 +1,6 @@
 import { Router, Request, Response } from "express";
 import { StatusCodes } from "http-status-codes";
+import { notFound, badRequest } from "../lib/respond";
 import { loadGames, saveGames } from "../gameStore";
 import { nextId } from "../lib/id";
 
@@ -12,13 +13,13 @@ router.get("/", (_req: Request, res: Response) => {
 router.get("/:id", (req: Request, res: Response) => {
   const games = loadGames();
   const game = games.find((g) => g.id === parseInt(req.params.id));
-  if (!game) return res.status(StatusCodes.NOT_FOUND).send("not found");
+  if (!game) return notFound(res, "game");
   res.json(game);
 });
 
 router.post("/", (req: Request, res: Response) => {
   if (!req.body.name || typeof req.body.name !== "string") {
-    return res.status(StatusCodes.BAD_REQUEST).json({ error: "name is required" });
+    return badRequest(res, "name is required");
   }
   const games = loadGames();
   const game = { id: nextId(), name: req.body.name, createdAt: new Date().toISOString() };
