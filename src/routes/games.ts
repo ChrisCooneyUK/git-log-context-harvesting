@@ -25,6 +25,15 @@ router.post("/", (req: Request, res: Response) => {
   res.status(201).json(game);
 });
 
+router.put("/:id", (req: Request, res: Response) => {
+  const games = loadGames();
+  const i = games.findIndex((g) => g.id === parseInt(req.params.id));
+  if (i === -1) return res.status(404).send("not found");
+  games[i].name = req.body.name ?? games[i].name;
+  saveGames(games);
+  res.json(games[i]);
+});
+
 router.delete("/:id", (req: Request, res: Response) => {
   const games = loadGames();
   const i = games.findIndex((g) => g.id === parseInt(req.params.id));
