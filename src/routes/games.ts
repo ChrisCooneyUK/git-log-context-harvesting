@@ -1,0 +1,37 @@
+import { Router, Request, Response } from "express";
+import { loadGames, saveGames } from "../gameStore";
+
+const router = Router();
+
+router.get("/", (_req: Request, res: Response) => {
+  res.json(loadGames());
+});
+
+router.get("/:id", (req: Request, res: Response) => {
+  const games = loadGames();
+  const game = games.find((g) => g.id === parseInt(req.params.id));
+  if (!game) return res.status(404).send("not found");
+  res.json(game);
+});
+
+router.post("/", (req: Request, res: Response) => {
+  if (!req.body.name || typeof req.body.name !== "string") {
+    return res.status(400).json({ error: "name is required" });
+  }
+  const games = loadGames();
+  const game = { id: games.length + 1, name: req.body.name };
+  games.push(game);
+  saveGames(games);
+  res.status(201).json(game);
+});
+
+router.delete("/:id", (req: Request, res: Response) => {
+  const games = loadGames();
+  const i = games.findIndex((g) => g.id === parseInt(req.params.id));
+  if (i === -1) return res.status(404).send("not found");
+  games.splice(i, 1);
+  saveGames(games);
+  res.status(204).end();
+});
+
+export default router;
