@@ -5,15 +5,15 @@ A small service for tracking the board games we play at game night.
 ## Running
 
 ```
-pnpm install
-pnpm dev
+npm install
+npm run dev
 ```
 
 ## Build
 
 ```
-pnpm build
-pnpm start
+npm run build
+npm start
 ```
 
 ## Endpoints
