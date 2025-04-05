@@ -1,5 +1,6 @@
 import { Router, Request, Response } from "express";
 import { loadGames, saveGames } from "../gameStore";
+import { nextId } from "../lib/id";
 
 const router = Router();
 
@@ -19,7 +20,7 @@ router.post("/", (req: Request, res: Response) => {
     return res.status(400).json({ error: "name is required" });
   }
   const games = loadGames();
-  const game = { id: games.length + 1, name: req.body.name, createdAt: new Date().toISOString() };
+  const game = { id: nextId(), name: req.body.name, createdAt: new Date().toISOString() };
   games.push(game);
   saveGames(games);
   res.status(201).json(game);
