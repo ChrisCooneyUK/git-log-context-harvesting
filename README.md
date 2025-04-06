@@ -24,3 +24,5 @@ npm start
 - GET /games/:id
 - POST /games
 - DELETE /games/:id
+
+> Player and session tracking is in progress.
