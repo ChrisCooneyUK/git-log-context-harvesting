@@ -14,6 +14,10 @@ export function createApp() {
     res.send("game night, baby");
   });
 
+  app.get("/health", (_req: Request, res: Response) => {
+    res.json({ ok: true });
+  });
+
   app.use("/games", gamesRouter);
 
   app.use((_req: Request, res: Response) => {
