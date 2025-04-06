@@ -1,0 +1,19 @@
+import { Router, Request, Response } from "express";
+import { playerStore } from "../playerStore";
+
+const router = Router();
+
+router.get("/", (_req: Request, res: Response) => {
+  res.json(playerStore.list());
+});
+
+router.post("/", (req: Request, res: Response) => {
+  const name = req.body.name;
+  if (typeof name !== "string" || !name.trim()) {
+    return res.status(400).json({ error: "name is required" });
+  }
+  const player = playerStore.create(name.trim());
+  res.status(201).json(player);
+});
+
+export default router;
