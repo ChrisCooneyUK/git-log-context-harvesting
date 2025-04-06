@@ -23,4 +23,10 @@ router.post("/", (req: Request, res: Response) => {
   res.status(201).json(player);
 });
 
+router.delete("/:id", (req: Request, res: Response) => {
+  const ok = playerStore.remove(parseInt(req.params.id));
+  if (!ok) return res.status(404).json({ error: "player not found" });
+  res.status(204).end();
+});
+
 export default router;
