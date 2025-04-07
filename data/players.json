@@ -1,11 +1,13 @@
 [
   {
     "id": 1,
-    "name": "Sam"
+    "name": "Sam",
+    "email": "sam@example.com"
   },
   {
     "id": 2,
-    "name": "Alex"
+    "name": "Alex",
+    "email": "alex@example.com"
   },
   {
     "id": 3,
