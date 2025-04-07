@@ -9,3 +9,13 @@ export interface Player {
   name: string;
   email?: string;
 }
+
+export interface Session {
+  id: number;
+  gameId: number;
+  playerIds: number[];
+  startedAt: string;
+  endedAt?: string;
+  winnerId?: number;
+  notes?: string;
+}
