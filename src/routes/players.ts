@@ -1,6 +1,6 @@
 import { Router, Request, Response } from "express";
 import { playerService } from "../services/playerService";
-import { isNonEmptyString } from "../lib/validate";
+import { createPlayerSchema } from "../schemas/player";
 
 const router = Router();
 
@@ -16,11 +16,11 @@ router.get("/:id", (req: Request, res: Response) => {
 });
 
 router.post("/", (req: Request, res: Response) => {
-  const name = req.body.name;
-  if (!isNonEmptyString(name)) {
-    return res.status(400).json({ error: "name is required" });
+  const parsed = createPlayerSchema.safeParse(req.body);
+  if (!parsed.success) {
+    return res.status(400).json({ error: parsed.error.issues[0].message });
   }
-  const player = playerService.create(name.trim(), req.body.email);
+  const player = playerService.create(parsed.data.name, parsed.data.email);
   res.status(201).json(player);
 });
 
