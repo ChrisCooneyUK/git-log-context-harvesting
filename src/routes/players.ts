@@ -1,5 +1,6 @@
 import { Router, Request, Response } from "express";
 import { playerStore } from "../playerStore";
+import { isNonEmptyString } from "../lib/validate";
 
 const router = Router();
 
@@ -16,7 +17,7 @@ router.get("/:id", (req: Request, res: Response) => {
 
 router.post("/", (req: Request, res: Response) => {
   const name = req.body.name;
-  if (typeof name !== "string" || !name.trim()) {
+  if (!isNonEmptyString(name)) {
     return res.status(400).json({ error: "name is required" });
   }
   const player = playerStore.create(name.trim());
