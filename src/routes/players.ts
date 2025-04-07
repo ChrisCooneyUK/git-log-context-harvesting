@@ -20,7 +20,7 @@ router.post("/", (req: Request, res: Response) => {
   if (!isNonEmptyString(name)) {
     return res.status(400).json({ error: "name is required" });
   }
-  const player = playerService.create(name.trim());
+  const player = playerService.create(name.trim(), req.body.email);
   res.status(201).json(player);
 });
 

@@ -17,9 +17,9 @@ export class PlayerStore {
   get(id: number): Player | undefined {
     return this.read().find((p) => p.id === id);
   }
-  create(name: string): Player {
+  create(name: string, email?: string): Player {
     const players = this.read();
-    const player = { id: players.length + 1, name };
+    const player: Player = { id: players.length + 1, name, email };
     players.push(player);
     this.write(players);
     return player;
