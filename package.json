@@ -12,7 +12,8 @@
   "dependencies": {
     "express": "^4.19.0",
     "dotenv": "^16.4.0",
-    "http-status-codes": "^2.3.0"
+    "http-status-codes": "^2.3.0",
+    "zod": "^3.22.0"
   },
   "devDependencies": {
     "nodemon": "^3.0.0",
