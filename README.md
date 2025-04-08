@@ -29,4 +29,12 @@ npm start
 - POST /players
 - DELETE /players/:id
 
-> Session tracking is in progress.
+## Sessions
+
+- GET /sessions
+- GET /sessions/:id
+- POST /sessions
+- DELETE /sessions/:id
+- PATCH /sessions/:id/end
+- GET /games/:id/sessions
+
