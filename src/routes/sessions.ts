@@ -29,6 +29,12 @@ router.post("/", (req: Request, res: Response) => {
   res.status(201).json(session);
 });
 
+router.delete("/:id", (req: Request, res: Response) => {
+  const ok = SessionRepository.remove(parseInt(req.params.id));
+  if (!ok) return res.status(404).json({ error: "session not found" });
+  res.status(204).end();
+});
+
 router.patch("/:id/end", (req: Request, res: Response) => {
   const winnerId = req.body.winnerId;
   if (winnerId !== undefined && typeof winnerId !== "number") {
