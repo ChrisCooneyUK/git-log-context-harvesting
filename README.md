@@ -31,6 +31,7 @@ npm start
 
 ## Sessions
 
+
 - GET /sessions
 - GET /sessions/:id
 - POST /sessions
