@@ -15,6 +15,9 @@ export const SessionRepository = {
   all(): Session[] { return loadFile(); },
   byId(id: number): Session | undefined { return loadFile().find(s => s.id === id); },
   byGame(gameId: number): Session[] { return loadFile().filter(s => s.gameId === gameId); },
+  byPlayer(playerId: number): Session[] {
+    return loadFile().filter(s => s.playerIds.includes(playerId));
+  },
   insert(s: Omit<Session, "id">): Session {
     const all = loadFile();
     const session: Session = { id: all.length + 1, ...s };
