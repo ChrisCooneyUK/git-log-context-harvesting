@@ -1,0 +1,32 @@
+import { Router, Request, Response } from "express";
+import { SessionRepository } from "../sessionRepository";
+
+const router = Router();
+
+router.get("/", (_req: Request, res: Response) => {
+  res.json(SessionRepository.all());
+});
+
+router.get("/:id", (req: Request, res: Response) => {
+  const s = SessionRepository.byId(parseInt(req.params.id));
+  if (!s) return res.status(404).json({ error: "session not found" });
+  res.json(s);
+});
+
+router.post("/", (req: Request, res: Response) => {
+  // manual validation; we haven't moved sessions to zod
+  const { gameId, playerIds } = req.body;
+  if (typeof gameId !== "number") return res.status(400).json({ error: "gameId required" });
+  if (!Array.isArray(playerIds) || playerIds.length === 0) {
+    return res.status(400).json({ error: "playerIds must be a non-empty array" });
+  }
+  const session = SessionRepository.insert({
+    gameId,
+    playerIds,
+    startedAt: new Date().toISOString(),
+    notes: req.body.notes
+  });
+  res.status(201).json(session);
+});
+
+export default router;

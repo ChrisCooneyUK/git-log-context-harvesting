@@ -4,6 +4,7 @@ import { requestId } from "./middleware/requestId";
 import { logRequest } from "./middleware/log";
 import gamesRouter from "./routes/games";
 import playersRouter from "./routes/players";
+import sessionsRouter from "./routes/sessions";
 
 export function createApp() {
   const app = express();
@@ -21,6 +22,7 @@ export function createApp() {
 
   app.use("/games", gamesRouter);
   app.use("/players", playersRouter);
+  app.use("/sessions", sessionsRouter);
 
   app.use((_req: Request, res: Response) => {
     res.status(404).json({ error: "not found" });
