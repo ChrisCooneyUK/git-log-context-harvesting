@@ -1,1 +1,15 @@
-[]
+[
+  {
+    "id": 1,
+    "gameId": 1,
+    "playerIds": [
+      1,
+      2,
+      3
+    ],
+    "startedAt": "2025-03-01T19:00:00.000Z",
+    "endedAt": "2025-03-01T21:30:00.000Z",
+    "winnerId": 2,
+    "notes": "Sam built the longest road but Alex pulled it out at the end"
+  }
+]
