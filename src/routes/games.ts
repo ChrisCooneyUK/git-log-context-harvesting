@@ -46,4 +46,11 @@ router.delete("/:id", (req: Request, res: Response) => {
   res.status(StatusCodes.NO_CONTENT).end();
 });
 
+router.get("/:id/sessions", (req: Request, res: Response) => {
+  const id = parseInt(req.params.id);
+  // intentionally pulled from session repo here, not via a service
+  const { SessionRepository } = require("../sessionRepository");
+  res.json(SessionRepository.byGame(id));
+});
+
 export default router;
