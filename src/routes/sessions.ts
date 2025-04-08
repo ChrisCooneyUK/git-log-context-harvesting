@@ -1,5 +1,6 @@
 import { Router, Request, Response } from "express";
 import { SessionRepository } from "../sessionRepository";
+import { durationMinutes } from "../lib/duration";
 
 const router = Router();
 
@@ -10,7 +11,7 @@ router.get("/", (_req: Request, res: Response) => {
 router.get("/:id", (req: Request, res: Response) => {
   const s = SessionRepository.byId(parseInt(req.params.id));
   if (!s) return res.status(404).json({ error: "session not found" });
-  res.json(s);
+  res.json({ ...s, durationMinutes: durationMinutes(s.startedAt, s.endedAt) });
 });
 
 router.post("/", (req: Request, res: Response) => {
