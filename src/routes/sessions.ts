@@ -29,4 +29,17 @@ router.post("/", (req: Request, res: Response) => {
   res.status(201).json(session);
 });
 
+router.patch("/:id/end", (req: Request, res: Response) => {
+  const winnerId = req.body.winnerId;
+  if (winnerId !== undefined && typeof winnerId !== "number") {
+    return res.status(400).json({ error: "winnerId must be a number" });
+  }
+  const updated = SessionRepository.update(parseInt(req.params.id), {
+    endedAt: new Date().toISOString(),
+    winnerId
+  });
+  if (!updated) return res.status(404).json({ error: "session not found" });
+  res.json(updated);
+});
+
 export default router;
