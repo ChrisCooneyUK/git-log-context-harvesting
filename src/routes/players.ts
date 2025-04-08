@@ -30,4 +30,11 @@ router.delete("/:id", (req: Request, res: Response) => {
   res.status(204).end();
 });
 
+router.get("/:id/sessions", (req: Request, res: Response) => {
+  const id = parseInt(req.params.id);
+  const { SessionRepository } = require("../sessionRepository");
+  const sessions = SessionRepository.byPlayer(id);
+  res.json(sessions);
+});
+
 export default router;
