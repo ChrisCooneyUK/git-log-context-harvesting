@@ -21,6 +21,9 @@ router.post("/", (req: Request, res: Response) => {
   if (!Array.isArray(playerIds) || playerIds.length === 0) {
     return res.status(400).json({ error: "playerIds must be a non-empty array" });
   }
+  if (req.body.notes !== undefined && typeof req.body.notes !== "string") {
+    return res.status(400).json({ error: "notes must be a string" });
+  }
   const session = SessionRepository.insert({
     gameId,
     playerIds,
