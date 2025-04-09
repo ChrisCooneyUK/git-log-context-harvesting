@@ -46,10 +46,18 @@ router.delete("/:id", (req: Request, res: Response) => {
 
 router.patch("/:id/end", (req: Request, res: Response) => {
   const winnerId = req.body.winnerId;
-  if (winnerId !== undefined && typeof winnerId !== "number") {
-    return res.status(400).json({ error: "winnerId must be a number" });
+  const id = parseInt(req.params.id);
+  const existing = SessionRepository.byId(id);
+  if (!existing) return res.status(404).json({ error: "session not found" });
+  if (winnerId !== undefined) {
+    if (typeof winnerId !== "number") {
+      return res.status(400).json({ error: "winnerId must be a number" });
+    }
+    if (!existing.playerIds.includes(winnerId)) {
+      return res.status(400).json({ error: "winner must be one of the session players" });
+    }
   }
-  const updated = SessionRepository.update(parseInt(req.params.id), {
+  const updated = SessionRepository.update(id, {
     endedAt: new Date().toISOString(),
     winnerId
   });
