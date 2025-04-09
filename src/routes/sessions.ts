@@ -8,6 +8,11 @@ router.get("/", (_req: Request, res: Response) => {
   res.json(SessionRepository.all());
 });
 
+router.get("/active", (_req: Request, res: Response) => {
+  const all = SessionRepository.all();
+  res.json(all.filter(s => !s.endedAt));
+});
+
 router.get("/:id", (req: Request, res: Response) => {
   const s = SessionRepository.byId(parseInt(req.params.id));
   if (!s) return res.status(404).json({ error: "session not found" });
