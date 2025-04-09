@@ -25,8 +25,8 @@ router.post("/", (req: Request, res: Response) => {
   if (typeof playerId !== "number") {
     return res.status(400).json({ error: "playerId required" });
   }
-  if (typeof score !== "number" || score < 1 || score > 5) {
-    return res.status(400).json({ error: "score must be 1-5" });
+  if (typeof score !== "number" || score < 1 || score > 10) {
+    return res.status(400).json({ error: "score must be 1-10" });
   }
   const all = load();
   const rating: Rating = {
