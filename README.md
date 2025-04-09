@@ -39,3 +39,8 @@ npm start
 - PATCH /sessions/:id/end
 - GET /games/:id/sessions
 
+## Ratings
+
+- GET /games/:gameId/ratings
+- POST /games/:gameId/ratings
+
