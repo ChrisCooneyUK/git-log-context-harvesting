@@ -10,6 +10,14 @@ export interface Player {
   email?: string;
 }
 
+export interface Rating {
+  id: number;
+  gameId: number;
+  playerId: number;
+  score: number; // 1-5
+  createdAt: string;
+}
+
 export interface Session {
   id: number;
   gameId: number;
