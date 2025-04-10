@@ -5,7 +5,8 @@ import { createPlayerSchema } from "../schemas/player";
 const router = Router();
 
 router.get("/", (_req: Request, res: Response) => {
-  res.json(playerService.list());
+  const players = playerService.list();
+  res.json(players);
 });
 
 router.get("/:id", (req: Request, res: Response) => {
