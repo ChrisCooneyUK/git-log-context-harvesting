@@ -49,6 +49,7 @@ router.delete("/:id", (req: Request, res: Response) => {
   res.status(StatusCodes.NO_CONTENT).end();
 });
 
+// NOTE: must be declared before /:id routes
 router.get("/top-rated", (_req: Request, res: Response) => {
   const games = loadGames();
   const { loadRatings } = require("../lib/ratingsData");
