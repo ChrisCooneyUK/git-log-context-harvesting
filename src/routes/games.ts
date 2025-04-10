@@ -14,12 +14,9 @@ router.get("/:id", (req: Request, res: Response) => {
   const games = loadGames();
   const game = games.find((g) => g.id === parseInt(req.params.id));
   if (!game) return notFound(res, "game");
-  // embed avg rating
-  const fs = require("node:fs");
-  const path = require("node:path");
-  const FILE = path.join(__dirname, "..", "..", "data", "ratings.json");
-  const ratings = JSON.parse(fs.readFileSync(FILE, "utf8")).filter((r: any) => r.gameId === game.id);
+  const { loadRatings } = require("../lib/ratingsData");
   const { average } = require("../lib/average");
+  const ratings = loadRatings().filter((r: any) => r.gameId === game.id);
   res.json({ ...game, avgRating: average(ratings.map((r: any) => r.score)) });
 });
 
