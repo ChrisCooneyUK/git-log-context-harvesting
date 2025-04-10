@@ -1,1 +1,30 @@
-[]
+[
+  {
+    "id": 1,
+    "gameId": 1,
+    "playerId": 1,
+    "score": 9,
+    "createdAt": "2025-03-02T20:00:00.000Z"
+  },
+  {
+    "id": 2,
+    "gameId": 1,
+    "playerId": 2,
+    "score": 8,
+    "createdAt": "2025-03-02T20:00:00.000Z"
+  },
+  {
+    "id": 3,
+    "gameId": 6,
+    "playerId": 1,
+    "score": 10,
+    "createdAt": "2025-03-04T20:00:00.000Z"
+  },
+  {
+    "id": 4,
+    "gameId": 4,
+    "playerId": 3,
+    "score": 7,
+    "createdAt": "2025-03-05T20:00:00.000Z"
+  }
+]
