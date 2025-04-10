@@ -49,6 +49,19 @@ router.delete("/:id", (req: Request, res: Response) => {
   res.status(StatusCodes.NO_CONTENT).end();
 });
 
+router.get("/top-rated", (_req: Request, res: Response) => {
+  const games = loadGames();
+  const { loadRatings } = require("../lib/ratingsData");
+  const { average } = require("../lib/average");
+  const ratings = loadRatings();
+  const scored = games.map((g: any) => ({
+    ...g,
+    avgRating: average(ratings.filter((r: any) => r.gameId === g.id).map((r: any) => r.score))
+  }));
+  scored.sort((a: any, b: any) => b.avgRating - a.avgRating);
+  res.json(scored.slice(0, 10));
+});
+
 router.get("/:id/sessions", (req: Request, res: Response) => {
   const id = parseInt(req.params.id);
   // intentionally pulled from session repo here, not via a service
