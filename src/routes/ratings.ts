@@ -1,16 +1,6 @@
 import { Router, Request, Response } from "express";
-import fs from "node:fs";
-import path from "node:path";
 import { Rating } from "../types";
-
-const FILE = path.join(__dirname, "..", "..", "data", "ratings.json");
-
-function load(): Rating[] {
-  return JSON.parse(fs.readFileSync(FILE, "utf8"));
-}
-function save(list: Rating[]): void {
-  fs.writeFileSync(FILE, JSON.stringify(list, null, 2));
-}
+import { loadRatings as load, saveRatings as save } from "../lib/ratingsData";
 
 const router = Router({ mergeParams: true });
 
