@@ -1,5 +1,5 @@
 export function info(...args: unknown[]) {
-  console.log("[info]", ...args);
+  console.log("[info]", new Date().toISOString(), ...args);
 }
 export function error(...args: unknown[]) {
   console.error("[error]", ...args);
