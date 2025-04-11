@@ -1,4 +1,5 @@
 import { Router, Request, Response } from "express";
+import { Session } from "../types";
 import { SessionRepository } from "../sessionRepository";
 import { durationMinutes } from "../lib/duration";
 
