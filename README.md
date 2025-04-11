@@ -2,7 +2,7 @@
 
 ![status](https://img.shields.io/badge/status-wip-orange)
 
-A small service for tracking the board games we play at game night.
+A small service for tracking the board games we play together.
 
 ## Running
 
