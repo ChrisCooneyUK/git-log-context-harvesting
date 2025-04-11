@@ -2,6 +2,7 @@ import { Router, Request, Response } from "express";
 import { Session } from "../types";
 import { SessionRepository } from "../sessionRepository";
 import { durationMinutes } from "../lib/duration";
+import { MAX_PLAYERS_PER_SESSION } from "../constants";
 
 const router = Router();
 
@@ -26,6 +27,9 @@ router.post("/", (req: Request, res: Response) => {
   if (typeof gameId !== "number") return res.status(400).json({ error: "gameId required" });
   if (!Array.isArray(playerIds) || playerIds.length === 0) {
     return res.status(400).json({ error: "playerIds must be a non-empty array" });
+  }
+  if (playerIds.length > MAX_PLAYERS_PER_SESSION) {
+    return res.status(400).json({ error: `max ${MAX_PLAYERS_PER_SESSION} players per session` });
   }
   if (req.body.notes !== undefined && typeof req.body.notes !== "string") {
     return res.status(400).json({ error: "notes must be a string" });
