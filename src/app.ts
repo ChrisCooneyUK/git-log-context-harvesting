@@ -26,6 +26,7 @@ export function createApp() {
   app.use("/sessions", sessionsRouter);
   app.use("/games/:gameId/ratings", ratingsRouter);
 
+
   app.use((_req: Request, res: Response) => {
     res.status(404).json({ error: "not found" });
   });
