@@ -2,8 +2,12 @@ import { loadGames } from "../gameStore";
 import { loadRatings } from "../lib/ratingsData";
 import { Recommendation } from "../types";
 import { average } from "../lib/average";
+import { getCached, setCached } from "./recommender.cache";
 
 export function recommend(playerId: number, limit = 5): Recommendation[] {
+  const cacheKey = `recs:${playerId}:${limit}`;
+  const cached = getCached<Recommendation[]>(cacheKey);
+  if (cached) return cached;
   const games = loadGames();
   const ratings = loadRatings();
   const seen = new Set(ratings.filter(r => r.playerId === playerId).map(r => r.gameId));
@@ -18,5 +22,7 @@ export function recommend(playerId: number, limit = 5): Recommendation[] {
       };
     });
   scored.sort((a, b) => b.score - a.score);
-  return scored.slice(0, limit);
+  const result = scored.slice(0, limit);
+  setCached(cacheKey, result);
+  return result;
 }
