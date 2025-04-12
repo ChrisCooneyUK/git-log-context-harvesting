@@ -10,6 +10,12 @@ export interface Player {
   email?: string;
 }
 
+export interface Recommendation {
+  gameId: number;
+  score: number;
+  reason: string;
+}
+
 export interface Rating {
   id: number;
   gameId: number;
