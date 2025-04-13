@@ -15,6 +15,7 @@ export function similarity(playerA: number, playerB: number): number {
       agreement += 1 - Math.abs(aScore - bScore) / 10;
     }
   }
+  // Without overlap, similarity is undefined — return 0 so they're not picked
   return common === 0 ? 0 : agreement / common;
 }
 
