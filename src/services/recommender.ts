@@ -21,10 +21,13 @@ export function recommend(playerId: number, limit = 5): Recommendation[] {
     .filter(g => !seen.has(g.id))
     .map(g => {
       const gameRatings = ratings.filter(r => r.gameId === g.id).map(r => r.score);
+      const avg = average(gameRatings);
+      // small confidence boost for games with more ratings
+      const confidence = Math.min(1, gameRatings.length / 5);
       return {
         gameId: g.id,
-        score: average(gameRatings) / 10,
-        reason: `average rating ${average(gameRatings).toFixed(1)}`
+        score: (avg / 10) * (0.5 + 0.5 * confidence),
+        reason: `avg ${avg.toFixed(1)} (${gameRatings.length} ratings)`
       };
     });
   scored.sort((a, b) => b.score - a.score);
