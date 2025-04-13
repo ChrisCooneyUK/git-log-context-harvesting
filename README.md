@@ -44,3 +44,9 @@ npm start
 - GET /games/:gameId/ratings
 - POST /games/:gameId/ratings
 
+## Recommendations
+
+- GET /recommendations/:playerId
+
+Strategy controlled by env var RECOMMENDER (`avg` | `cf`).
+
