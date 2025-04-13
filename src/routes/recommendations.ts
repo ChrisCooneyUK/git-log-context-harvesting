@@ -10,6 +10,11 @@ router.get("/:playerId", (req: Request, res: Response) => {
   res.json(recommend(playerId));
 });
 
+router.get("/_debug/cache", (_req: Request, res: Response) => {
+  // exposes nothing yet — placeholder
+  res.json({ note: "cache size unknown" });
+});
+
 router.delete("/cache", (_req: Request, res: Response) => {
   clearCache();
   res.status(204).end();
