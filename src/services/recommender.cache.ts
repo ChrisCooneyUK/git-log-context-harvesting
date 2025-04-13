@@ -15,6 +15,6 @@ export function setCached(key: string, value: any): void {
   CACHE.set(key, { value, expires: Date.now() + TTL_MS });
 }
 
-export function invalidateAll(): void {
+export function clearCache(): void {
   CACHE.clear();
 }

@@ -1,6 +1,6 @@
 import { Router, Request, Response } from "express";
 import { recommend } from "../services/recommender";
-import { invalidateAll } from "../services/recommender.cache";
+import { clearCache } from "../services/recommender.cache";
 
 const router = Router();
 
@@ -11,7 +11,7 @@ router.get("/:playerId", (req: Request, res: Response) => {
 });
 
 router.delete("/cache", (_req: Request, res: Response) => {
-  invalidateAll();
+  clearCache();
   res.status(204).end();
 });
 
