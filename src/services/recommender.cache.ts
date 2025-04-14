@@ -14,6 +14,10 @@ export function getCached<T>(key: string): T | undefined {
   return hit.value as T;
 }
 
+export function getStats() {
+  return { size: CACHE.size, ttlMs: TTL_MS };
+}
+
 export function setCached(key: string, value: any): void {
   CACHE.set(key, { value, expires: Date.now() + TTL_MS });
 }
