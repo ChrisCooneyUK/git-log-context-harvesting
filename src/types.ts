@@ -10,6 +10,12 @@ export interface Player {
   email?: string;
 }
 
+export interface Tag {
+  id: number;
+  name: string;
+  color?: string;
+}
+
 export interface Recommendation {
   gameId: number;
   score: number;
