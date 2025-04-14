@@ -26,6 +26,3 @@ export function clearCache(): void {
   CACHE.clear();
 }
 
-export function cacheSize(): number {
-  return CACHE.size;
-}
