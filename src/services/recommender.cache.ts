@@ -18,3 +18,7 @@ export function setCached(key: string, value: any): void {
 export function clearCache(): void {
   CACHE.clear();
 }
+
+export function cacheSize(): number {
+  return CACHE.size;
+}

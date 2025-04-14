@@ -1,6 +1,6 @@
 import { Router, Request, Response } from "express";
 import { recommend } from "../services/recommender";
-import { clearCache } from "../services/recommender.cache";
+import { clearCache, cacheSize } from "../services/recommender.cache";
 
 const router = Router();
 
@@ -11,8 +11,7 @@ router.get("/:playerId", (req: Request, res: Response) => {
 });
 
 router.get("/_debug/cache", (_req: Request, res: Response) => {
-  // exposes nothing yet — placeholder
-  res.json({ note: "cache size unknown" });
+  res.json({ size: cacheSize() });
 });
 
 router.delete("/cache", (_req: Request, res: Response) => {
