@@ -26,5 +26,33 @@
     "playerId": 3,
     "score": 7,
     "createdAt": "2025-03-05T20:00:00.000Z"
+  },
+  {
+    "id": 5,
+    "gameId": 2,
+    "playerId": 1,
+    "score": 7,
+    "createdAt": "2025-03-08T20:00:00.000Z"
+  },
+  {
+    "id": 6,
+    "gameId": 2,
+    "playerId": 2,
+    "score": 9,
+    "createdAt": "2025-03-08T20:00:00.000Z"
+  },
+  {
+    "id": 7,
+    "gameId": 5,
+    "playerId": 3,
+    "score": 8,
+    "createdAt": "2025-03-10T20:00:00.000Z"
+  },
+  {
+    "id": 8,
+    "gameId": 5,
+    "playerId": 1,
+    "score": 6,
+    "createdAt": "2025-03-12T20:00:00.000Z"
   }
 ]
