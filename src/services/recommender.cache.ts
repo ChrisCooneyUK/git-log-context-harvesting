@@ -1,5 +1,7 @@
 const CACHE = new Map<string, { value: any; expires: number }>();
-const TTL_MS = 60_000;
+let TTL_MS = parseInt(process.env.REC_CACHE_TTL_MS || "60000", 10);
+
+export function setTtl(ms: number) { TTL_MS = ms; }
 
 export function getCached<T>(key: string): T | undefined {
   const hit = CACHE.get(key);
