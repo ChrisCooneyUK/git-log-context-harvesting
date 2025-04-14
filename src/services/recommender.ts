@@ -9,7 +9,8 @@ export function recommend(playerId: number, limit = 5): Recommendation[] {
   const cacheKey = `recs:${playerId}:${limit}`;
   const cached = getCached<Recommendation[]>(cacheKey);
   if (cached) return cached;
-  if (process.env.RECOMMENDER === "cf") {
+  const strategy = process.env.RECOMMENDER || "avg";
+  if (strategy === "cf") {
     const cf = collaborativeFiltering(playerId, limit);
     setCached(cacheKey, cf);
     return cf;
