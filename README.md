@@ -50,8 +50,10 @@ npm start
 
 Strategy controlled by env var RECOMMENDER (`avg` | `cf`).
 
+Debug endpoints:
+
 ```
-GET /recommendations/_debug/cache
+GET    /recommendations/_debug/cache
 DELETE /recommendations/cache
 ```
 
