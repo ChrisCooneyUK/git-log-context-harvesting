@@ -50,6 +50,24 @@ router.delete("/:id", (req: Request, res: Response) => {
   res.status(StatusCodes.NO_CONTENT).end();
 });
 
+router.post("/:id/tags/:tagId", (req: Request, res: Response) => {
+  const { attachTag } = require("../tagStore");
+  attachTag(parseInt(req.params.id), parseInt(req.params.tagId));
+  res.status(204).end();
+});
+
+router.delete("/:id/tags/:tagId", (req: Request, res: Response) => {
+  const { detachTag } = require("../tagStore");
+  const ok = detachTag(parseInt(req.params.id), parseInt(req.params.tagId));
+  if (!ok) return res.status(404).json({ error: "link not found" });
+  res.status(204).end();
+});
+
+router.get("/:id/tags", (req: Request, res: Response) => {
+  const { tagsForGame } = require("../tagStore");
+  res.json(tagsForGame(parseInt(req.params.id)));
+});
+
 // NOTE: must be declared before /:id routes
 router.get("/top-rated", (_req: Request, res: Response) => {
   const games = loadGames();
