@@ -1,0 +1,17 @@
+[
+  {
+    "id": 1,
+    "name": "strategy",
+    "color": "blue"
+  },
+  {
+    "id": 2,
+    "name": "party",
+    "color": "yellow"
+  },
+  {
+    "id": 3,
+    "name": "cooperative",
+    "color": "green"
+  }
+]
