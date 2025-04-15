@@ -23,4 +23,14 @@ router.post("/", (req: Request, res: Response) => {
   res.status(201).json(tag);
 });
 
+router.delete("/:id", (req: Request, res: Response) => {
+  const id = parseInt(req.params.id);
+  const tags = listTags();
+  const i = tags.findIndex(t => t.id === id);
+  if (i === -1) return res.status(404).json({ error: "tag not found" });
+  tags.splice(i, 1);
+  saveTags(tags);
+  res.status(204).end();
+});
+
 export default router;
