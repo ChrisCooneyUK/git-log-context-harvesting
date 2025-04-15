@@ -16,8 +16,13 @@ router.get("/:id", (req: Request, res: Response) => {
   if (!game) return notFound(res, "game");
   const { loadRatings } = require("../lib/ratingsData");
   const { average } = require("../lib/average");
+  const { tagsForGame } = require("../tagStore");
   const ratings = loadRatings().filter((r: any) => r.gameId === game.id);
-  res.json({ ...game, avgRating: average(ratings.map((r: any) => r.score)) });
+  res.json({
+    ...game,
+    avgRating: average(ratings.map((r: any) => r.score)),
+    tags: tagsForGame(game.id)
+  });
 });
 
 router.post("/", (req: Request, res: Response) => {
