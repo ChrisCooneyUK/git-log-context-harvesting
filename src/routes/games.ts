@@ -68,6 +68,13 @@ router.get("/:id/tags", (req: Request, res: Response) => {
   res.json(tagsForGame(parseInt(req.params.id)));
 });
 
+router.get("/by-tag/:tagId", (req: Request, res: Response) => {
+  const { gamesForTag } = require("../tagStore");
+  const games = loadGames();
+  const ids: number[] = gamesForTag(parseInt(req.params.tagId));
+  res.json(games.filter(g => ids.includes(g.id)));
+});
+
 // NOTE: must be declared before /:id routes
 router.get("/top-rated", (_req: Request, res: Response) => {
   const games = loadGames();
