@@ -34,4 +34,10 @@ router.delete("/:id", (req: Request, res: Response) => {
   res.status(204).end();
 });
 
+router.get("/:id/stats", (req: Request, res: Response) => {
+  const { gamesForTag } = require("../tagStore");
+  const id = parseInt(req.params.id);
+  res.json({ tagId: id, gameCount: gamesForTag(id).length });
+});
+
 export default router;
