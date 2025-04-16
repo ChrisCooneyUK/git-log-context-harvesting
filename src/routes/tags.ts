@@ -17,7 +17,8 @@ router.post("/", (req: Request, res: Response) => {
   if (tags.find(t => t.name === name)) {
     return res.status(409).json({ error: "tag already exists" });
   }
-  const tag: Tag = { id: tags.length + 1, name: name.trim(), color };
+  const nextId = tags.length === 0 ? 1 : Math.max(...tags.map(t => t.id)) + 1;
+  const tag: Tag = { id: nextId, name: name.trim(), color };
   tags.push(tag);
   saveTags(tags);
   res.status(201).json(tag);
