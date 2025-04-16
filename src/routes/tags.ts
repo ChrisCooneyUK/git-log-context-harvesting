@@ -8,10 +8,15 @@ router.get("/", (_req: Request, res: Response) => {
   res.json(listTags());
 });
 
+const VALID_COLORS = ["red", "blue", "green", "yellow", "purple", "orange"];
+
 router.post("/", (req: Request, res: Response) => {
   const { name, color } = req.body;
   if (typeof name !== "string" || !name.trim()) {
     return res.status(400).json({ error: "name is required" });
+  }
+  if (color !== undefined && !VALID_COLORS.includes(color)) {
+    return res.status(400).json({ error: "color must be one of " + VALID_COLORS.join(", ") });
   }
   const tags = listTags();
   if (tags.find(t => t.name === name)) {
