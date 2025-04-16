@@ -14,6 +14,7 @@ export function saveTags(tags: Tag[]): void {
   fs.writeFileSync(FILE, JSON.stringify(tags, null, 2));
 }
 
+// NOTE: link file is named game_tags.json (snake_case); we should normalise eventually
 interface GameTag { gameId: number; tagId: number; }
 
 export function listLinks(): GameTag[] {
