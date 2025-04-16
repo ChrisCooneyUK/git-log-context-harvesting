@@ -17,7 +17,7 @@ export function saveTags(tags: Tag[]): void {
 // NOTE: link file is named game_tags.json (snake_case); we should normalise eventually
 interface GameTag { gameId: number; tagId: number; }
 
-export function listLinks(): GameTag[] {
+export function readLinks(): GameTag[] {
   return JSON.parse(fs.readFileSync(LINK_FILE, "utf8"));
 }
 export function saveLinks(links: GameTag[]): void {
@@ -26,16 +26,16 @@ export function saveLinks(links: GameTag[]): void {
 
 export function tagsForGame(gameId: number): Tag[] {
   const tags = listTags();
-  const links = listLinks().filter(l => l.gameId === gameId);
+  const links = readLinks().filter(l => l.gameId === gameId);
   return links.map(l => tags.find(t => t.id === l.tagId)).filter((t): t is Tag => !!t);
 }
 
 export function gamesForTag(tagId: number): number[] {
-  return listLinks().filter(l => l.tagId === tagId).map(l => l.gameId);
+  return readLinks().filter(l => l.tagId === tagId).map(l => l.gameId);
 }
 
 export function attachTag(gameId: number, tagId: number): void {
-  const links = listLinks();
+  const links = readLinks();
   if (!links.find(l => l.gameId === gameId && l.tagId === tagId)) {
     links.push({ gameId, tagId });
     saveLinks(links);
@@ -43,7 +43,7 @@ export function attachTag(gameId: number, tagId: number): void {
 }
 
 export function detachTag(gameId: number, tagId: number): boolean {
-  const links = listLinks();
+  const links = readLinks();
   const i = links.findIndex(l => l.gameId === gameId && l.tagId === tagId);
   if (i === -1) return false;
   links.splice(i, 1);
