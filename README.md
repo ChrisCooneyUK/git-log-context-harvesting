@@ -44,6 +44,16 @@ npm start
 - GET /games/:gameId/ratings
 - POST /games/:gameId/ratings
 
+## Tags
+
+- GET /tags
+- POST /tags
+- DELETE /tags/:id
+- POST /games/:id/tags/:tagId
+- DELETE /games/:id/tags/:tagId
+- GET /games/:id/tags
+- GET /games/by-tag/:tagId
+
 ## Recommendations
 
 - GET /recommendations/:playerId
