@@ -47,7 +47,7 @@ npm start
 ## Tags
 
 - GET /tags
-- POST /tags
+- POST /tags (color must be one of red/blue/green/yellow/purple/orange)
 - DELETE /tags/:id
 - POST /games/:id/tags/:tagId
 - DELETE /games/:id/tags/:tagId
