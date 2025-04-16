@@ -26,7 +26,6 @@ router.get("/:id", (req: Request, res: Response) => {
 });
 
 router.post("/", (req: Request, res: Response) => {
-  console.log("creating game:", req.body); // TODO remove
   if (!req.body.name || typeof req.body.name !== "string") {
     return badRequest(res, "name is required");
   }
