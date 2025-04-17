@@ -2,12 +2,14 @@
   {
     "id": 1,
     "name": "Catan",
-    "createdAt": "2025-01-15T10:00:00.000Z"
+    "createdAt": "2025-01-15T10:00:00.000Z",
+    "genre": "strategy"
   },
   {
     "id": 2,
     "name": "Carcassonne",
-    "createdAt": "2025-01-15T10:00:00.000Z"
+    "createdAt": "2025-01-15T10:00:00.000Z",
+    "genre": "strategy"
   },
   {
     "id": 3,
@@ -17,12 +19,14 @@
   {
     "id": 4,
     "name": "Pandemic",
-    "createdAt": "2025-01-15T10:00:00.000Z"
+    "createdAt": "2025-01-15T10:00:00.000Z",
+    "genre": "cooperative"
   },
   {
     "id": 5,
     "name": "Codenames",
-    "createdAt": "2025-01-15T10:00:00.000Z"
+    "createdAt": "2025-01-15T10:00:00.000Z",
+    "genre": "party"
   },
   {
     "id": 6,

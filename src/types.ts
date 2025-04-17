@@ -2,6 +2,7 @@ export interface Game {
   id: number;
   name: string;
   createdAt: string;
+  genre?: string;
 }
 
 export interface Player {
