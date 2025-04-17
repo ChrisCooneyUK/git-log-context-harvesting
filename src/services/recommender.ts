@@ -15,6 +15,12 @@ export function recommend(playerId: number, limit = 5): Recommendation[] {
     setCached(cacheKey, cf);
     return cf;
   }
+  if (strategy === "genre") {
+    const { genreWeighted } = require("./recommender.genre");
+    const gw = genreWeighted(playerId, limit);
+    setCached(cacheKey, gw);
+    return gw;
+  }
   const games = loadGames();
   const ratings = loadRatings();
   const seen = new Set(ratings.filter(r => r.playerId === playerId).map(r => r.gameId));
