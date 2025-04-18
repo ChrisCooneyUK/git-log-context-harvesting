@@ -54,6 +54,14 @@ npm start
 - GET /games/:id/tags
 - GET /games/by-tag/:tagId
 
+## Notifications
+
+The service queues notifications when sessions start/end and dispatches them
+in the background every 30s. Set `NOTIFICATIONS=off` to disable the loop.
+
+- GET /notifications/queued
+- POST /notifications/dispatch
+
 ## Recommendations
 
 - GET /recommendations/:playerId
