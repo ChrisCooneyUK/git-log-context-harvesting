@@ -8,6 +8,7 @@ import sessionsRouter from "./routes/sessions";
 import ratingsRouter from "./routes/ratings";
 import recommendationsRouter from "./routes/recommendations";
 import tagsRouter from "./routes/tags";
+import notificationsRouter from "./routes/notifications";
 
 export function createApp() {
   const app = express();
@@ -29,6 +30,7 @@ export function createApp() {
   app.use("/games/:gameId/ratings", ratingsRouter);
   app.use("/recommendations", recommendationsRouter);
   app.use("/tags", tagsRouter);
+  app.use("/notifications", notificationsRouter);
 
   app.use((_req: Request, res: Response) => {
     res.status(404).json({ error: "not found" });
