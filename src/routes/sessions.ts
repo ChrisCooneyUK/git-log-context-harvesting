@@ -40,6 +40,15 @@ router.post("/", (req: Request, res: Response) => {
     startedAt: new Date().toISOString(),
     notes: req.body.notes
   });
+  // notify (best-effort)
+  try {
+    const { enqueue } = require("../services/notifications/queue");
+    for (const pid of playerIds) {
+      enqueue({ channel: "email", to: `player${pid}@example.com`, template: "session.started", payload: { sessionId: session.id, gameId } });
+    }
+  } catch (err) {
+    // logger.error swallowed for now — TODO surface
+  }
   res.status(201).json(session);
 });
 
