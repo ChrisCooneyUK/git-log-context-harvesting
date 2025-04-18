@@ -75,6 +75,12 @@ router.patch("/:id/end", (req: Request, res: Response) => {
     endedAt: new Date().toISOString(),
     winnerId
   });
+  if (updated) {
+    const { enqueue } = require("../services/notifications/queue");
+    for (const pid of updated.playerIds) {
+      enqueue({ channel: "email", to: `player${pid}@example.com`, template: "session.ended", payload: { sessionId: updated.id, winnerId: updated.winnerId } });
+    }
+  }
   if (!updated) return res.status(404).json({ error: "session not found" });
   res.json(updated);
 });
