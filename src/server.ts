@@ -9,5 +9,5 @@ const port = process.env.PORT || DEFAULT_PORT;
 
 app.listen(port, () => {
   logger.info(`listening on ${port}`);
-  startNotificationLoop();
+  if (process.env.NOTIFICATIONS !== "off") startNotificationLoop();
 });
