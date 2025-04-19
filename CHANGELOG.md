@@ -1,9 +1,10 @@
 # Changelog
 
 ## Unreleased
-- recommendations engine (avg + collaborative filtering)
+- recommendations engine (avg + collaborative filtering, genre)
 - recommendation cache with TTL
 - tags + game tagging
+- notifications (email/sms/webhook stubs, rate limits, retry)
 - TODO: migrate session routes to parseId
 
 ## 0.1.0
