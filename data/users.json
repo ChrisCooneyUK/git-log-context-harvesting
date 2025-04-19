@@ -1,0 +1,14 @@
+[
+  {
+    "id": 1,
+    "username": "chris",
+    "passwordHash": "$bcrypt$10$xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+    "role": "admin"
+  },
+  {
+    "id": 2,
+    "username": "sam",
+    "passwordHash": "$bcrypt$10$yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy",
+    "role": "user"
+  }
+]
