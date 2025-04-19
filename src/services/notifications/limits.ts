@@ -1,5 +1,9 @@
 // per-channel rate limits (per minute)
-const LIMITS: Record<string, number> = { email: 60, sms: 10, webhook: 100 };
+const LIMITS: Record<string, number> = {
+  email: parseInt(process.env.NOTIFY_LIMIT_EMAIL ?? "60", 10),
+  sms: parseInt(process.env.NOTIFY_LIMIT_SMS ?? "10", 10),
+  webhook: parseInt(process.env.NOTIFY_LIMIT_WEBHOOK ?? "100", 10)
+};
 const counters: Record<string, { count: number; windowStart: number }> = {};
 
 export function takeBudget(channel: string): boolean {
