@@ -5,6 +5,13 @@ export interface Game {
   genre?: string;
 }
 
+export interface User {
+  id: number;
+  username: string;
+  passwordHash: string;
+  role: "admin" | "user";
+}
+
 export interface Player {
   id: number;
   name: string;
