@@ -12,7 +12,8 @@ export function takeBudget(channel: string): boolean {
   if (!c || now - c.windowStart > 60_000) {
     counters[channel] = { count: 0, windowStart: now };
   }
-  if (counters[channel].count >= (LIMITS[channel] ?? 0)) return false;
-  counters[channel].count++;
+  const limit = LIMITS[channel] ?? 0;
+  if (counters[channel].count >= limit) return false;
+  counters[channel].count += 1;
   return true;
 }
