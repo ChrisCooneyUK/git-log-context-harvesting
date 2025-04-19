@@ -4,7 +4,8 @@ const counters: Record<string, { count: number; windowStart: number }> = {};
 
 export function takeBudget(channel: string): boolean {
   const now = Date.now();
-  if (!counters[channel] || now - counters[channel].windowStart > 60_000) {
+  const c = counters[channel];
+  if (!c || now - c.windowStart > 60_000) {
     counters[channel] = { count: 0, windowStart: now };
   }
   if (counters[channel].count >= (LIMITS[channel] ?? 0)) return false;
