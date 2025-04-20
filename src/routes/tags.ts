@@ -1,6 +1,7 @@
 import { Router, Request, Response } from "express";
 import { listTags, saveTags } from "../tagStore";
 import { Tag } from "../types";
+import { requireAuth, requireAdmin } from "../middleware/auth";
 
 const router = Router();
 
@@ -29,7 +30,7 @@ router.post("/", (req: Request, res: Response) => {
   res.status(201).json(tag);
 });
 
-router.delete("/:id", (req: Request, res: Response) => {
+router.delete("/:id", requireAuth, requireAdmin, (req: Request, res: Response) => {
   const id = parseInt(req.params.id);
   const tags = listTags();
   const i = tags.findIndex(t => t.id === id);
