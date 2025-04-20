@@ -1,5 +1,6 @@
 import { Router, Request, Response } from "express";
 import { StatusCodes } from "http-status-codes";
+import { requireAuth, requireAdmin } from "../middleware/auth";
 import { notFound, badRequest } from "../lib/respond";
 import { loadGames, saveGames } from "../gameStore";
 import { nextId } from "../lib/id";
@@ -45,7 +46,7 @@ router.put("/:id", (req: Request, res: Response) => {
   res.json(games[i]);
 });
 
-router.delete("/:id", (req: Request, res: Response) => {
+router.delete("/:id", requireAuth, requireAdmin, (req: Request, res: Response) => {
   const games = loadGames();
   const i = games.findIndex((g) => g.id === parseInt(req.params.id));
   if (i === -1) return res.status(StatusCodes.NOT_FOUND).send("not found");

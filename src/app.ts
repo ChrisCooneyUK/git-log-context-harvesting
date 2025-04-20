@@ -10,6 +10,7 @@ import recommendationsRouter from "./routes/recommendations";
 import tagsRouter from "./routes/tags";
 import notificationsRouter from "./routes/notifications";
 import authRouter from "./routes/auth";
+import { requireAuth, requireAdmin } from "./middleware/auth";
 
 export function createApp() {
   const app = express();
