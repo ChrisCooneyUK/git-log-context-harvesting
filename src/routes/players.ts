@@ -2,6 +2,7 @@ import { Router, Request, Response } from "express";
 import { playerService } from "../services/playerService";
 import { createPlayerSchema } from "../schemas/player";
 import { parseId } from "../lib/parseId";
+import { requireAuth } from "../middleware/auth";
 
 const router = Router();
 
@@ -27,7 +28,7 @@ router.post("/", (req: Request, res: Response) => {
   res.status(201).json(player);
 });
 
-router.delete("/:id", (req: Request, res: Response) => {
+router.delete("/:id", requireAuth, (req: Request, res: Response) => {
   const ok = playerService.remove(parseInt(req.params.id));
   if (!ok) return res.status(404).json({ error: "player not found" });
   res.status(204).end();
