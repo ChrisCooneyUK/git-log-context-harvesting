@@ -9,6 +9,7 @@ import ratingsRouter from "./routes/ratings";
 import recommendationsRouter from "./routes/recommendations";
 import tagsRouter from "./routes/tags";
 import notificationsRouter from "./routes/notifications";
+import authRouter from "./routes/auth";
 
 export function createApp() {
   const app = express();
@@ -31,6 +32,7 @@ export function createApp() {
   app.use("/recommendations", recommendationsRouter);
   app.use("/tags", tagsRouter);
   app.use("/notifications", notificationsRouter);
+  app.use("/auth", authRouter);
 
   app.use((_req: Request, res: Response) => {
     res.status(404).json({ error: "not found" });
