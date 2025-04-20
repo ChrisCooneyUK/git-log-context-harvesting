@@ -5,6 +5,7 @@ import { durationMinutes } from "../lib/duration";
 import { MAX_PLAYERS_PER_SESSION } from "../constants";
 
 const router = Router();
+// TODO: decide which session routes need auth — see #42
 
 router.get("/", (_req: Request, res: Response) => {
   res.json(SessionRepository.all());
