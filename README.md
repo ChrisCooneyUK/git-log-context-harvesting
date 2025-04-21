@@ -54,6 +54,17 @@ npm start
 - GET /games/:id/tags
 - GET /games/by-tag/:tagId
 
+## Auth
+
+```
+POST /auth/signup    { username, password }
+POST /auth/login     { username, password } -> { token }
+GET  /me             (Bearer token)
+```
+
+Use `Authorization: Bearer <token>` for protected routes. `DELETE /games/:id`
+and `DELETE /tags/:id` require admin.
+
 ## Notifications
 
 The service queues notifications when sessions start/end and dispatches them
