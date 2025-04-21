@@ -19,7 +19,7 @@ router.get("/:id", (req: Request, res: Response) => {
   res.json(player);
 });
 
-router.post("/", (req: Request, res: Response) => {
+router.post("/", /* unauthenticated for now — used by signup wizard */ (req: Request, res: Response) => {
   const parsed = createPlayerSchema.safeParse(req.body);
   if (!parsed.success) {
     return res.status(400).json({ error: parsed.error.issues[0].message });
