@@ -2,6 +2,7 @@ import { Router, Request, Response } from "express";
 import { Rating } from "../types";
 import { loadRatings as load, saveRatings as save } from "../lib/ratingsData";
 import { clearCache } from "../services/recommender.cache";
+import { requireAuth } from "../middleware/auth";
 
 const router = Router({ mergeParams: true });
 
@@ -10,7 +11,7 @@ router.get("/", (req: Request, res: Response) => {
   res.json(load().filter(r => r.gameId === gameId));
 });
 
-router.post("/", (req: Request, res: Response) => {
+router.post("/", requireAuth, (req: Request, res: Response) => {
   const gameId = parseInt(req.params.gameId);
   const { playerId, score } = req.body;
   if (typeof playerId !== "number") {
