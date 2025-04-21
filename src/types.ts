@@ -45,7 +45,8 @@ export interface Rating {
   id: number;
   gameId: number;
   playerId: number;
-  score: number; // 1-10
+  /** 1-10 */
+  score: number;
   createdAt: string;
 }
 
