@@ -28,12 +28,20 @@ router.post("/signup", async (req: Request, res: Response) => {
 });
 
 router.post("/login", async (req: Request, res: Response) => {
+  const startedAt = Date.now();
   const { username, password } = req.body;
   if (typeof username !== "string" || typeof password !== "string") {
     return res.status(400).json({ error: "username and password required" });
   }
   const token = await login(username, password);
-  if (!token) return res.status(401).json({ error: "invalid credentials" });
+  const dur = Date.now() - startedAt;
+  if (!token) {
+    const logger = require("../logger");
+    logger.info("login failed", username, `${dur}ms`);
+    return res.status(401).json({ error: "invalid credentials" });
+  }
+  const logger = require("../logger");
+  logger.info("login ok", username, `${dur}ms`);
   res.json({ token });
 });
 
