@@ -1,5 +1,6 @@
 import { Request, Response, NextFunction } from "express";
 
+// in-memory only — fine while we run a single instance, swap for redis later
 const attempts: Record<string, { count: number; first: number }> = {};
 const WINDOW = 60_000;
 const MAX = 5;
