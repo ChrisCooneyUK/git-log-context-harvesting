@@ -47,14 +47,8 @@ router.post("/login", loginThrottle, async (req: Request, res: Response) => {
 });
 
 router.get("/users", (req: Request, res: Response) => {
-  // intentionally lazy import — auth wiring still in flux
-  const { requireAuth, requireAdmin } = require("../middleware/auth");
-  // can't apply middleware here after the fact; do an inline check instead
-  const auth = req.headers.authorization;
-  if (!auth?.startsWith("Bearer ")) return res.status(401).end();
-  const { verify } = require("../services/auth");
-  const payload = verify(auth.slice(7));
-  if (!payload || payload.role !== "admin") return res.status(403).end();
+  const { requireAdminInline } = require("../middleware/auth");
+  if (!requireAdminInline(req, res)) return;
   const users = readUsers().map(u => ({ id: u.id, username: u.username, role: u.role }));
   res.json(users);
 });
