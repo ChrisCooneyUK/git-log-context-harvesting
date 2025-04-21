@@ -12,6 +12,9 @@ router.post("/signup", async (req: Request, res: Response) => {
   if (typeof username !== "string" || typeof password !== "string") {
     return res.status(400).json({ error: "username and password required" });
   }
+  if (password.length < 8) {
+    return res.status(400).json({ error: "password must be at least 8 chars" });
+  }
   const users = readUsers();
   if (users.find(u => u.username === username)) {
     return res.status(409).json({ error: "username taken" });
