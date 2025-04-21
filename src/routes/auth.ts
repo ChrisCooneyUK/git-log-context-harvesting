@@ -1,5 +1,6 @@
 import { Router, Request, Response } from "express";
 import bcrypt from "bcryptjs";
+import { loginThrottle } from "../middleware/loginThrottle";
 import { login } from "../services/auth";
 import { readUsers, writeUsers } from "../userStore";
 import { User } from "../types";
@@ -27,7 +28,7 @@ router.post("/signup", async (req: Request, res: Response) => {
   res.status(201).json({ id: user.id, username: user.username });
 });
 
-router.post("/login", async (req: Request, res: Response) => {
+router.post("/login", loginThrottle, async (req: Request, res: Response) => {
   const startedAt = Date.now();
   const { username, password } = req.body;
   if (typeof username !== "string" || typeof password !== "string") {
