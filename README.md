@@ -58,7 +58,7 @@ npm start
 
 ```
 POST /auth/signup    { username, password }
-POST /auth/login     { username, password } -> { token }
+POST /auth/login     { username, password } -> { token, expiresIn }
 GET  /me             (Bearer token)
 ```
 
