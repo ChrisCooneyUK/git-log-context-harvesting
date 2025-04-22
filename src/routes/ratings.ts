@@ -1,7 +1,6 @@
 import { Router, Request, Response } from "express";
 import { Rating } from "../types";
 import { loadRatings as load, saveRatings as save } from "../lib/ratingsData";
-import { clearCache } from "../services/recommender.cache";
 import { requireAuth } from "../middleware/auth";
 
 const router = Router({ mergeParams: true });
@@ -30,7 +29,6 @@ router.post("/", requireAuth, (req: Request, res: Response) => {
   };
   all.push(rating);
   save(all);
-  clearCache();
   res.status(201).json(rating);
 });
 
