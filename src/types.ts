@@ -35,12 +35,6 @@ export interface Tag {
   color?: string;
 }
 
-export interface Recommendation {
-  gameId: number;
-  score: number;
-  reason: string;
-}
-
 export interface Rating {
   id: number;
   gameId: number;

@@ -6,7 +6,6 @@ import gamesRouter from "./routes/games";
 import playersRouter from "./routes/players";
 import sessionsRouter from "./routes/sessions";
 import ratingsRouter from "./routes/ratings";
-import recommendationsRouter from "./routes/recommendations";
 import tagsRouter from "./routes/tags";
 import notificationsRouter from "./routes/notifications";
 import authRouter from "./routes/auth";
@@ -31,7 +30,6 @@ export function createApp() {
   app.use("/players", playersRouter);
   app.use("/sessions", sessionsRouter);
   app.use("/games/:gameId/ratings", ratingsRouter);
-  app.use("/recommendations", recommendationsRouter);
   app.use("/tags", tagsRouter);
   app.use("/notifications", notificationsRouter);
   app.use("/auth", authRouter);
