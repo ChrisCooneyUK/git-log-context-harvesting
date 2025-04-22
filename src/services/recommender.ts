@@ -3,18 +3,12 @@ import { loadRatings } from "../lib/ratingsData";
 import { Recommendation } from "../types";
 import { average } from "../lib/average";
 import { getCached, setCached } from "./recommender.cache";
-import { collaborativeFiltering } from "./recommender.cf";
+
 
 export function recommend(playerId: number, limit = 5): Recommendation[] {
   const cacheKey = `recs:${playerId}:${limit}`;
   const cached = getCached<Recommendation[]>(cacheKey);
   if (cached) return cached;
-  const strategy = process.env.RECOMMENDER || "avg";
-  if (strategy === "cf") {
-    const cf = collaborativeFiltering(playerId, limit);
-    setCached(cacheKey, cf);
-    return cf;
-  }
 
   const games = loadGames();
   const ratings = loadRatings();
