@@ -51,7 +51,7 @@ router.post("/login", loginThrottle, async (req: Request, res: Response) => {
 
 router.get("/users", (req: Request, res: Response) => {
   const { requireAdminInline } = require("../middleware/auth");
-  if (!requireAdminInline(req, res)) return;
+  if (!requireAdminInline(req as any, res)) return;
   const users = readUsers().map(u => ({ id: u.id, username: u.username, role: u.role }));
   res.json(users);
 });
