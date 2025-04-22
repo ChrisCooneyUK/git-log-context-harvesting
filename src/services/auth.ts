@@ -6,12 +6,20 @@ import { User } from "../types";
 const SECRET = process.env.JWT_SECRET || "dev-secret-do-not-use-in-prod";
 const TTL = "12h";
 
-export async function login(username: string, password: string): Promise<string | null> {
+export interface LoginResult {
+  token: string;
+  expiresIn: string;
+}
+
+export async function login(username: string, password: string): Promise<LoginResult | null> {
   const user = findByUsername(username);
   if (!user) return null;
   const ok = await bcrypt.compare(password, user.passwordHash);
   if (!ok) return null;
-  return jwt.sign({ sub: user.id, role: user.role }, SECRET, { expiresIn: TTL });
+  return {
+    token: jwt.sign({ sub: user.id, role: user.role }, SECRET, { expiresIn: TTL }),
+    expiresIn: TTL
+  };
 }
 
 export interface JwtPayload {

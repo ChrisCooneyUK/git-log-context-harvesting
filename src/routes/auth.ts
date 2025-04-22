@@ -37,16 +37,15 @@ router.post("/login", loginThrottle, async (req: Request, res: Response) => {
   if (typeof username !== "string" || typeof password !== "string") {
     return res.status(400).json({ error: "username and password required" });
   }
-  const token = await login(username, password);
+  const result = await login(username, password);
   const dur = Date.now() - startedAt;
-  if (!token) {
-    const logger = require("../logger");
+  const logger = require("../logger");
+  if (!result) {
     logger.info("login failed", username, `${dur}ms`);
     return res.status(401).json({ error: "invalid credentials" });
   }
-  const logger = require("../logger");
   logger.info("login ok", username, `${dur}ms`);
-  res.json({ token });
+  res.json(result);
 });
 
 router.get("/users", (req: Request, res: Response) => {
