@@ -2,7 +2,7 @@
 
 ![status](https://img.shields.io/badge/status-alpha-yellow)
 
-A small service for tracking the board games we play together.
+A small service for tracking the games we play together.
 
 ## Running
 
