@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- recommender accuracy is poor on cold-start; investigating
 - recommendations engine (avg + collaborative filtering, genre)
 - recommendation cache with TTL
 - tags + game tagging
