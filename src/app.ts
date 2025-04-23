@@ -7,7 +7,6 @@ import playersRouter from "./routes/players";
 import sessionsRouter from "./routes/sessions";
 import ratingsRouter from "./routes/ratings";
 import tagsRouter from "./routes/tags";
-import notificationsRouter from "./routes/notifications";
 import authRouter from "./routes/auth";
 import meRouter from "./routes/me";
 import { requireAuth, requireAdmin } from "./middleware/auth";
@@ -31,7 +30,6 @@ export function createApp() {
   app.use("/sessions", sessionsRouter);
   app.use("/games/:gameId/ratings", ratingsRouter);
   app.use("/tags", tagsRouter);
-  app.use("/notifications", notificationsRouter);
   app.use("/auth", authRouter);
   app.use("/me", meRouter);
 
