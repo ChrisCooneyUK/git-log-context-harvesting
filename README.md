@@ -73,16 +73,3 @@ in the background every 30s. Set `NOTIFICATIONS=off` to disable the loop.
 - GET /notifications/queued
 - POST /notifications/dispatch
 
-## Recommendations
-
-- GET /recommendations/:playerId
-
-Strategy controlled by env var RECOMMENDER (`avg` | `cf`).
-
-Debug endpoints:
-
-```
-GET    /recommendations/_debug/cache
-DELETE /recommendations/cache
-```
-
