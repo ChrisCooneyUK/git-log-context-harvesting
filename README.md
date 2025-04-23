@@ -65,11 +65,3 @@ GET  /me             (Bearer token)
 Use `Authorization: Bearer <token>` for protected routes. `DELETE /games/:id`
 and `DELETE /tags/:id` require admin.
 
-## Notifications
-
-The service queues notifications when sessions start/end and dispatches them
-in the background every 30s. Set `NOTIFICATIONS=off` to disable the loop.
-
-- GET /notifications/queued
-- POST /notifications/dispatch
-
