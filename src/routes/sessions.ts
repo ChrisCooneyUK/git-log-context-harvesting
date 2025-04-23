@@ -41,15 +41,6 @@ router.post("/", (req: Request, res: Response) => {
     startedAt: new Date().toISOString(),
     notes: req.body.notes
   });
-  // notify (best-effort)
-  try {
-    const { enqueue } = require("../services/notifications/queue");
-    for (const pid of playerIds) {
-      enqueue({ channel: "email", to: `player${pid}@example.com`, template: "session.started", payload: { sessionId: session.id, gameId } });
-    }
-  } catch (err) {
-    // logger.error swallowed for now — TODO surface
-  }
   res.status(201).json(session);
 });
 
@@ -76,12 +67,7 @@ router.patch("/:id/end", (req: Request, res: Response) => {
     endedAt: new Date().toISOString(),
     winnerId
   });
-  if (updated) {
-    const { enqueue } = require("../services/notifications/queue");
-    for (const pid of updated.playerIds) {
-      enqueue({ channel: "email", to: `player${pid}@example.com`, template: "session.ended", payload: { sessionId: updated.id, winnerId: updated.winnerId } });
-    }
-  }
+
   if (!updated) return res.status(404).json({ error: "session not found" });
   res.json(updated);
 });
