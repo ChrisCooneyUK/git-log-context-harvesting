@@ -18,17 +18,6 @@ export interface Player {
   email?: string;
 }
 
-export interface Notification {
-  id: number;
-  channel: "email" | "sms" | "webhook";
-  to: string;
-  template: string;
-  payload: Record<string, unknown>;
-  status: "queued" | "sent" | "failed";
-  createdAt: string;
-  attempts: number;
-}
-
 export interface Tag {
   id: number;
   name: string;
