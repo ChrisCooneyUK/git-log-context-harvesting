@@ -1,9 +1,7 @@
 # Changelog
 
 ## Unreleased
-- recommender accuracy is poor on cold-start; investigating
-- recommendations engine (avg + collaborative filtering, genre)
-- recommendation cache with TTL
+- removed recommender (was not pulling its weight)
 - tags + game tagging
 - notifications (email/sms/webhook stubs, rate limits, retry)
 - auth (signup, login, JWT, requireAuth/requireAdmin middleware)
