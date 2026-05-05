@@ -1,0 +1,24 @@
+import { Request, Response, NextFunction } from "express";
+
+// Tracks Idempotency-Key headers per route. In-memory only — fine for a
+// single-instance demo, would need redis if we ever ran more than one.
+const seen = new Map<string, { status: number; body: unknown }>();
+
+export function idempotency(req: Request, res: Response, next: NextFunction) {
+  const key = req.header("Idempotency-Key");
+  if (!key || req.method === "GET") return next();
+
+  const cacheKey = `${req.method}:${req.originalUrl}:${key}`;
+  const hit = seen.get(cacheKey);
+  if (hit) {
+    res.status(hit.status).json(hit.body);
+    return;
+  }
+
+  const origJson = res.json.bind(res);
+  res.json = (body: unknown) => {
+    seen.set(cacheKey, { status: res.statusCode, body });
+    return origJson(body);
+  };
+  next();
+}
