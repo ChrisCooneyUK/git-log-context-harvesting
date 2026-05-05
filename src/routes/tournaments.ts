@@ -2,6 +2,7 @@ import { Router, Request, Response } from "express";
 import { readTournaments, writeTournaments, findById } from "../tournamentStore";
 import { Tournament } from "../types";
 import { standings } from "../services/tournamentStandings";
+import { parseId } from "../lib/parseId";
 
 const router = Router();
 
@@ -10,7 +11,9 @@ router.get("/", (_req: Request, res: Response) => {
 });
 
 router.get("/:id", (req: Request, res: Response) => {
-  const t = findById(parseInt(req.params.id));
+  const id = parseId(req.params.id);
+  if (id === null) return res.status(400).json({ error: "invalid id" });
+  const t = findById(id);
   if (!t) return res.status(404).json({ error: "tournament not found" });
   res.json(t);
 });
