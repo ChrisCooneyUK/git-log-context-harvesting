@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- session routes now go through useCases (start/end/listActive)
 - removed recommender (was not pulling its weight)
 - removed notifications subsystem (we'll revisit when there's a real provider)
 - tags + game tagging
