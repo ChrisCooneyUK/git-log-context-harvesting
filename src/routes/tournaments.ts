@@ -30,4 +30,14 @@ router.post("/", (req: Request, res: Response) => {
   res.status(201).json(tournament);
 });
 
+router.post("/:id/sessions/:sessionId", (req: Request, res: Response) => {
+  const all = readTournaments();
+  const t = all.find(x => x.id === parseInt(req.params.id));
+  if (!t) return res.status(404).json({ error: "tournament not found" });
+  const sessionId = parseInt(req.params.sessionId);
+  if (!t.sessionIds.includes(sessionId)) t.sessionIds.push(sessionId);
+  writeTournaments(all);
+  res.status(204).end();
+});
+
 export default router;
