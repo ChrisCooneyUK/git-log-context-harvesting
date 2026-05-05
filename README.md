@@ -73,6 +73,7 @@ docker compose up --build
 POST /auth/signup    { username, password }
 POST /auth/login     { username, password } -> { token, expiresIn }
 GET  /me             (Bearer token)
+GET  /me/sessions    (Bearer token)
 ```
 
 Use `Authorization: Bearer <token>` for protected routes. `DELETE /games/:id`
