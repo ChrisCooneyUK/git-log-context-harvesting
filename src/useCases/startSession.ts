@@ -1,6 +1,7 @@
 import { SessionRepository } from "../sessionRepository";
 import { Session } from "../types";
 import { MAX_PLAYERS_PER_SESSION } from "../constants";
+import { emit } from "../lib/events";
 
 export interface StartSessionInput {
   gameId: number;
@@ -29,5 +30,6 @@ export function startSession(input: StartSessionInput): StartSessionResult {
     startedAt: new Date().toISOString(),
     notes: input.notes
   });
+  emit("session.started", session);
   return { ok: true, session };
 }
