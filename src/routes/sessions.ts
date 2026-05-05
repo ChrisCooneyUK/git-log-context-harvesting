@@ -7,7 +7,7 @@ import { listActiveSessions } from "../useCases/listActiveSessions";
 import { requireAuth } from "../middleware/auth";
 
 const router = Router();
-// TODO: decide which session routes need auth — see #42
+// TODO: also require auth on POST? leaving open for the signup wizard for now
 
 router.get("/", (_req: Request, res: Response) => {
   res.json(SessionRepository.all());
