@@ -17,7 +17,9 @@ router.get("/active", (_req: Request, res: Response) => {
 });
 
 router.get("/:id", (req: Request, res: Response) => {
-  const s = SessionRepository.byId(parseInt(req.params.id));
+  const id = parseInt(req.params.id);
+  if (!Number.isInteger(id) || id <= 0) return res.status(400).json({ error: "invalid id" });
+  const s = SessionRepository.byId(id);
   if (!s) return res.status(404).json({ error: "session not found" });
   res.json({ ...s, durationMinutes: durationMinutes(s.startedAt, s.endedAt) });
 });
