@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- logger: tried winston, reverted (deps too heavy for our use)
 - tournaments (experimental — name, attach sessions, standings)
 - session routes now go through useCases (start/end/listActive)
 - removed recommender (was not pulling its weight)
