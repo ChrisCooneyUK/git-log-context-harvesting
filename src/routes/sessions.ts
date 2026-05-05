@@ -5,6 +5,7 @@ import { startSession } from "../useCases/startSession";
 import { endSession } from "../useCases/endSession";
 import { listActiveSessions } from "../useCases/listActiveSessions";
 import { requireAuth } from "../middleware/auth";
+import { idempotency } from "../middleware/idempotency";
 
 const router = Router();
 // TODO: also require auth on POST? leaving open for the signup wizard for now
@@ -25,7 +26,7 @@ router.get("/:id", (req: Request, res: Response) => {
   res.json({ ...s, durationMinutes: durationMinutes(s.startedAt, s.endedAt) });
 });
 
-router.post("/", (req: Request, res: Response) => {
+router.post("/", idempotency, (req: Request, res: Response) => {
   const result = startSession({ gameId: req.body.gameId, playerIds: req.body.playerIds, notes: req.body.notes });
   if (!result.ok) return res.status(400).json({ error: result.error });
   res.status(201).json(result.session);
