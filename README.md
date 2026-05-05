@@ -31,10 +31,11 @@ docker compose up --build
 - GET /games/:id
 - POST /games
 - DELETE /games/:id
-- GET /players
+- GET /players (supports `?page=&pageSize=`)
 - GET /players/:id
 - POST /players
 - DELETE /players/:id
+- POST /players/import (csv body, header `name,email?`)
 
 ## Sessions
 
