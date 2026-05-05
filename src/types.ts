@@ -42,3 +42,10 @@ export interface Session {
   winnerId?: number;
   notes?: string;
 }
+
+export interface Tournament {
+  id: number;
+  name: string;
+  createdAt: string;
+  sessionIds: number[];
+}
