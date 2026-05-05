@@ -5,6 +5,7 @@ import { parseId } from "../lib/parseId";
 import { requireAuth } from "../middleware/auth";
 import { readPageOpts, paginate } from "../lib/paginate";
 import { parseCsv } from "../lib/csv";
+import { toCsv } from "../lib/csvWrite";
 
 const router = Router();
 
@@ -37,6 +38,11 @@ router.delete("/:id", requireAuth, (req: Request, res: Response) => {
   const ok = playerService.remove(parseInt(req.params.id));
   if (!ok) return res.status(404).json({ error: "player not found" });
   res.status(204).end();
+});
+
+router.get("/export.csv", (_req: Request, res: Response) => {
+  const players = playerService.list();
+  res.type("text/csv").send(toCsv(players, ["id", "name", "email"]));
 });
 
 router.post("/import", requireAuth, (req: Request, res: Response) => {
