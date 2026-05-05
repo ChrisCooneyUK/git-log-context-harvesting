@@ -1,23 +1,11 @@
-import { createLogger, format, transports } from "winston";
-
-const log = createLogger({
-  level: process.env.LOG_LEVEL || "info",
-  format: format.combine(
-    format.timestamp(),
-    format.printf(({ level, message, timestamp, ...rest }) => {
-      const extra = Object.keys(rest).length ? " " + JSON.stringify(rest) : "";
-      return `[${level}] ${timestamp} ${message}${extra}`;
-    })
-  ),
-  transports: [new transports.Console()]
-});
-
+// Reverted to console-based logger — winston was overkill for our needs
+// and the dep tree was huge. Keep until we have an actual log shipper.
 export function info(...args: unknown[]) {
-  log.info(args.map(a => (typeof a === "string" ? a : JSON.stringify(a))).join(" "));
+  console.log("[info]", new Date().toISOString(), ...args);
 }
 export function warn(...args: unknown[]) {
-  log.warn(args.map(a => (typeof a === "string" ? a : JSON.stringify(a))).join(" "));
+  console.warn("[warn]", new Date().toISOString(), ...args);
 }
 export function error(...args: unknown[]) {
-  log.error(args.map(a => (typeof a === "string" ? a : JSON.stringify(a))).join(" "));
+  console.error("[error]", new Date().toISOString(), ...args);
 }
