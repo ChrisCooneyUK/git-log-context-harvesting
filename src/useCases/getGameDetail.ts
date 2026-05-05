@@ -1,6 +1,6 @@
 import { loadGames } from "../gameStore";
 import { loadRatings } from "../lib/ratingsData";
-import { average } from "../lib/average";
+import { roundedAverage } from "../lib/average";
 import { tagsForGame } from "../tagStore";
 
 export function getGameDetail(id: number) {
@@ -9,7 +9,7 @@ export function getGameDetail(id: number) {
   const ratings = loadRatings().filter(r => r.gameId === game.id);
   return {
     ...game,
-    avgRating: average(ratings.map(r => r.score)),
+    avgRating: roundedAverage(ratings.map(r => r.score)),
     tags: tagsForGame(game.id)
   };
 }
