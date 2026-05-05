@@ -19,7 +19,7 @@ registerSessionListeners();
 
 export function createApp() {
   const app = express();
-  app.use(express.json());
+  app.use(express.json({ limit: "1mb" }));
   app.use(requestId);
   app.use(logRequest);
 
