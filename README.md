@@ -65,3 +65,13 @@ GET  /me             (Bearer token)
 Use `Authorization: Bearer <token>` for protected routes. `DELETE /games/:id`
 and `DELETE /tags/:id` require admin.
 
+## Tournaments (experimental)
+
+- GET /tournaments
+- GET /tournaments/:id
+- POST /tournaments               { name }
+- POST /tournaments/:id/sessions/:sessionId
+
+A tournament is a named collection of sessions. Standings, brackets, and
+removal of attached sessions are not implemented yet.
+
