@@ -1,6 +1,7 @@
 import { Router, Request, Response } from "express";
 import { loadGames } from "../gameStore";
 import { SessionRepository } from "../sessionRepository";
+import { playerStore } from "../playerStore";
 
 const router = Router();
 
@@ -9,9 +10,22 @@ router.get("/", (_req: Request, res: Response) => {
   const sessions = SessionRepository.all();
   res.json({
     games: games.length,
+    players: playerStore.list().length,
     sessions: sessions.length,
-    activeSessions: sessions.filter(s => !s.endedAt).length
+    activeSessions: sessions.filter(s => !s.endedAt).length,
+    completedSessions: sessions.filter(s => s.endedAt).length
   });
+});
+
+router.get("/by-game", (_req: Request, res: Response) => {
+  const games = loadGames();
+  const sessions = SessionRepository.all();
+  const counts = games.map(g => ({
+    gameId: g.id,
+    name: g.name,
+    sessions: sessions.filter(s => s.gameId === g.id).length
+  }));
+  res.json(counts);
 });
 
 export default router;
