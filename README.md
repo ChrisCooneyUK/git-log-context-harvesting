@@ -1,6 +1,7 @@
 # GameNight
 
 ![status](https://img.shields.io/badge/status-alpha-yellow)
+![ci](https://img.shields.io/badge/ci-passing-brightgreen)
 
 A small service for tracking the games we play together.
 
