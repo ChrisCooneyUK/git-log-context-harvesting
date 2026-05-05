@@ -199,3 +199,17 @@ The history shows these were tried and pulled out. If a request sounds like it w
 ## Commit style
 
 Most commits follow `prefix: short summary` in lowercase, with the prefix being either a resource (`sessions:`, `games:`), a layer (`useCases:`, `lib:`, `middleware:`), a doc surface (`readme:`, `changelog:`), or `test:` / `seed:` / `env:` / `ci:`. Some commits omit the prefix when they're truly cross-cutting (e.g. `mount tournaments router`). Match the pattern of the commits nearest to what you're touching.
+
+---
+
+## If you're about to…
+
+- **Add an endpoint to an existing resource** → match that resource's existing patterns (validation style, store call shape, auth posture). Don't import `respond.ts` or `http-status-codes` outside `games.ts`.
+- **Add a new resource** → route + store + types + data file. Skip the service layer unless there's a reason. Skip the use case layer until the route grows past ~30 lines of orchestration logic.
+- **Add a side effect on session start/end** → use the events bus (`emit("session.started", ...)` already happens) and add a listener in `src/listeners/`.
+- **Add an in-memory cache or rate-limiter map** → include a TTL or sweep from the first commit.
+- **Add a new list endpoint** → don't add pagination unless the data set warrants it. The convention is "return everything" by default.
+- **Touch a route that uses `parseInt(req.params.id)`** → migrate that one to `parseId` while you're there.
+- **Touch a POST that has manual `typeof` validation** → migrating to zod is welcome but not required. If you do, add a schema in `src/schemas/`.
+- **Need persistent state for something new** → start with a JSON file in `data/` and a store module. We have not introduced a real database; don't add one without discussion.
+- **See a TODO** → leave it unless the user asks. Many TODOs are decisions to defer, not invitations.
