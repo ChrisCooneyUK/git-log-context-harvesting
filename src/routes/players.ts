@@ -10,7 +10,8 @@ import { toCsv } from "../lib/csvWrite";
 const router = Router();
 
 router.get("/", (req: Request, res: Response) => {
-  const players = playerService.list();
+  const q = typeof req.query.q === "string" ? req.query.q : "";
+  const players = q ? playerService.search(q) : playerService.list();
   if (req.query.page || req.query.pageSize) {
     return res.json(paginate(players, readPageOpts(req.query as any)));
   }
