@@ -1,5 +1,6 @@
 import { SessionRepository } from "../sessionRepository";
 import { Session } from "../types";
+import { emit } from "../lib/events";
 
 export type EndSessionResult =
   | { ok: true; session: Session }
@@ -18,5 +19,6 @@ export function endSession(id: number, winnerId?: number): EndSessionResult {
     endedAt: new Date().toISOString(),
     winnerId
   })!;
+  emit("session.ended", session);
   return { ok: true, session };
 }
