@@ -7,7 +7,10 @@ const router = Router({ mergeParams: true });
 
 router.get("/", (req: Request, res: Response) => {
   const gameId = parseInt(req.params.gameId);
-  res.json(load().filter(r => r.gameId === gameId));
+  const sort = req.query.sort === "score" ? "score" : "createdAt";
+  const list = load().filter(r => r.gameId === gameId);
+  if (sort === "score") list.sort((a, b) => b.score - a.score);
+  res.json(list);
 });
 
 router.post("/", requireAuth, (req: Request, res: Response) => {
