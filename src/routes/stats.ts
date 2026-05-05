@@ -23,6 +23,8 @@ router.get("/", (_req: Request, res: Response) => {
 });
 
 router.get("/by-game", (_req: Request, res: Response) => {
+  const cached = cache.get("by-game");
+  if (cached) return res.json(cached);
   const games = loadGames();
   const sessions = SessionRepository.all();
   const counts = games.map(g => ({
@@ -30,6 +32,7 @@ router.get("/by-game", (_req: Request, res: Response) => {
     name: g.name,
     sessions: sessions.filter(s => s.gameId === g.id).length
   }));
+  cache.set("by-game", counts);
   res.json(counts);
 });
 
