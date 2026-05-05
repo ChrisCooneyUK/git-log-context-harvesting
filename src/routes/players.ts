@@ -4,6 +4,7 @@ import { createPlayerSchema } from "../schemas/player";
 import { parseId } from "../lib/parseId";
 import { requireAuth } from "../middleware/auth";
 import { readPageOpts, paginate } from "../lib/paginate";
+import { parseCsv } from "../lib/csv";
 
 const router = Router();
 
@@ -36,6 +37,21 @@ router.delete("/:id", requireAuth, (req: Request, res: Response) => {
   const ok = playerService.remove(parseInt(req.params.id));
   if (!ok) return res.status(404).json({ error: "player not found" });
   res.status(204).end();
+});
+
+router.post("/import", requireAuth, (req: Request, res: Response) => {
+  if (typeof req.body.csv !== "string") {
+    return res.status(400).json({ error: "csv body required" });
+  }
+  const rows = parseCsv(req.body.csv);
+  const [header, ...data] = rows;
+  if (!header || header[0] !== "name") {
+    return res.status(400).json({ error: "expected header: name[,email]" });
+  }
+  const created = data
+    .filter(r => r[0])
+    .map(r => playerService.create(r[0], r[1] || undefined));
+  res.json({ imported: created.length });
 });
 
 router.get("/:id/sessions", (req: Request, res: Response) => {
