@@ -55,7 +55,7 @@ docker compose up --build
 ## Tags
 
 - GET /tags
-- POST /tags (color must be one of red/blue/green/yellow/purple/orange)
+- POST /tags (color must be one of red/blue/green/yellow/purple/orange/pink)
 - DELETE /tags/:id
 - POST /games/:id/tags/:tagId
 - DELETE /games/:id/tags/:tagId
