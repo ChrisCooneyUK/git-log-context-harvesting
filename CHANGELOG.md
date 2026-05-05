@@ -1,6 +1,13 @@
 # Changelog
 
 ## Unreleased
+- in-process events (`session.started`, `session.ended`)
+- /stats summary + by-game (no cache — invalidation got messy)
+- /players/import (csv) and /players/export.csv
+- pagination on /players (other resources still load everything)
+- idempotency middleware on POST /sessions
+- graceful shutdown on SIGINT/SIGTERM
+- request id echoed on response (X-Request-Id)
 - logger: tried winston, reverted (deps too heavy for our use)
 - tournaments (experimental — name, attach sessions, standings)
 - session routes now go through useCases (start/end/listActive)
