@@ -36,4 +36,9 @@ router.get("/by-game", (_req: Request, res: Response) => {
   res.json(counts);
 });
 
+router.post("/refresh", (_req: Request, res: Response) => {
+  cache.clear();
+  res.status(204).end();
+});
+
 export default router;
