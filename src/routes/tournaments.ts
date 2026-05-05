@@ -3,6 +3,7 @@ import { readTournaments, writeTournaments, findById } from "../tournamentStore"
 import { Tournament } from "../types";
 import { standings } from "../services/tournamentStandings";
 import { parseId } from "../lib/parseId";
+import { createTournamentSchema } from "../schemas/tournament";
 
 const router = Router();
 
@@ -19,16 +20,14 @@ router.get("/:id", (req: Request, res: Response) => {
 });
 
 router.post("/", (req: Request, res: Response) => {
-  if (!req.body.name || typeof req.body.name !== "string") {
-    return res.status(400).json({ error: "name is required" });
-  }
-  if (req.body.name.length > 80) {
-    return res.status(400).json({ error: "name too long (max 80)" });
+  const parsed = createTournamentSchema.safeParse(req.body);
+  if (!parsed.success) {
+    return res.status(400).json({ error: parsed.error.issues[0].message });
   }
   const all = readTournaments();
   const tournament: Tournament = {
     id: all.length + 1,
-    name: req.body.name,
+    name: parsed.data.name,
     createdAt: new Date().toISOString(),
     sessionIds: []
   };
