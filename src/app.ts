@@ -11,6 +11,7 @@ import authRouter from "./routes/auth";
 import meRouter from "./routes/me";
 import tournamentsRouter from "./routes/tournaments";
 import statsRouter from "./routes/stats";
+import { isEnabled } from "./lib/featureFlags";
 import { requireAuth, requireAdmin } from "./middleware/auth";
 
 export function createApp() {
@@ -34,7 +35,9 @@ export function createApp() {
   app.use("/tags", tagsRouter);
   app.use("/auth", authRouter);
   app.use("/me", meRouter);
-  app.use("/tournaments", tournamentsRouter);
+  if (isEnabled("tournaments")) {
+    app.use("/tournaments", tournamentsRouter);
+  }
   app.use("/stats", statsRouter);
 
   app.use((_req: Request, res: Response) => {
