@@ -14,5 +14,8 @@ export function loadGames(): Game[] {
 }
 
 export function saveGames(games: Game[]): void {
-  fs.writeFileSync(DATA_FILE, JSON.stringify(games, null, 2));
+  // write to a tmp file first to avoid leaving an empty file if we crash mid-write
+  const tmp = `${DATA_FILE}.tmp`;
+  fs.writeFileSync(tmp, JSON.stringify(games, null, 2));
+  fs.renameSync(tmp, DATA_FILE);
 }
