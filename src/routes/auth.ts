@@ -15,6 +15,9 @@ router.post("/signup", async (req: Request, res: Response) => {
   if (password.length < 8) {
     return res.status(400).json({ error: "password must be at least 8 chars" });
   }
+  if (username.length > 32 || !/^[a-zA-Z0-9_-]+$/.test(username)) {
+    return res.status(400).json({ error: "username must be 1-32 chars: letters, digits, _ or -" });
+  }
   const users = readUsers();
   if (users.find(u => u.username === username)) {
     return res.status(409).json({ error: "username taken" });
