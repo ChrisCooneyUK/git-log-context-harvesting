@@ -3,11 +3,15 @@ import { playerService } from "../services/playerService";
 import { createPlayerSchema } from "../schemas/player";
 import { parseId } from "../lib/parseId";
 import { requireAuth } from "../middleware/auth";
+import { readPageOpts, paginate } from "../lib/paginate";
 
 const router = Router();
 
-router.get("/", (_req: Request, res: Response) => {
+router.get("/", (req: Request, res: Response) => {
   const players = playerService.list();
+  if (req.query.page || req.query.pageSize) {
+    return res.json(paginate(players, readPageOpts(req.query as any)));
+  }
   res.json(players);
 });
 
