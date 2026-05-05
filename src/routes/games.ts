@@ -12,6 +12,20 @@ router.get("/", (_req: Request, res: Response) => {
   res.json(loadGames());
 });
 
+// NOTE: must be declared before /:id routes
+router.get("/top-rated", (_req: Request, res: Response) => {
+  const games = loadGames();
+  const { loadRatings } = require("../lib/ratingsData");
+  const { average } = require("../lib/average");
+  const ratings = loadRatings();
+  const scored = games.map((g: any) => ({
+    ...g,
+    avgRating: average(ratings.filter((r: any) => r.gameId === g.id).map((r: any) => r.score))
+  }));
+  scored.sort((a: any, b: any) => b.avgRating - a.avgRating);
+  res.json(scored.slice(0, 10));
+});
+
 router.get("/:id", (req: Request, res: Response) => {
   const games = loadGames();
   const game = games.find((g) => g.id === parseInt(req.params.id));
@@ -74,20 +88,6 @@ router.get("/by-tag/:tagId", (req: Request, res: Response) => {
   const games = loadGames();
   const idSet = new Set<number>(gamesForTag(parseInt(req.params.tagId)));
   res.json(games.filter(g => idSet.has(g.id)));
-});
-
-// NOTE: must be declared before /:id routes
-router.get("/top-rated", (_req: Request, res: Response) => {
-  const games = loadGames();
-  const { loadRatings } = require("../lib/ratingsData");
-  const { average } = require("../lib/average");
-  const ratings = loadRatings();
-  const scored = games.map((g: any) => ({
-    ...g,
-    avgRating: average(ratings.filter((r: any) => r.gameId === g.id).map((r: any) => r.score))
-  }));
-  scored.sort((a: any, b: any) => b.avgRating - a.avgRating);
-  res.json(scored.slice(0, 10));
 });
 
 router.get("/:id/sessions", (req: Request, res: Response) => {
