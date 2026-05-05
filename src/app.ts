@@ -12,7 +12,10 @@ import meRouter from "./routes/me";
 import tournamentsRouter from "./routes/tournaments";
 import statsRouter from "./routes/stats";
 import { isEnabled } from "./lib/featureFlags";
+import { register as registerSessionListeners } from "./listeners/logSessions";
 import { requireAuth, requireAdmin } from "./middleware/auth";
+
+registerSessionListeners();
 
 export function createApp() {
   const app = express();
