@@ -5,6 +5,21 @@
 
 A small service for tracking the games we play together.
 
+## Layout
+
+- `src/routes/`        — express routers, one file per resource
+- `src/useCases/`      — orchestration: validation + repo writes + events
+- `src/services/`      — wrappers around stores (only some resources have one)
+- `src/middleware/`    — express middleware
+- `src/lib/`           — pure helpers
+- `src/listeners/`     — event handlers
+- `data/`              — json-backed seed/state, one file per resource
+
+Stores are deliberately heterogeneous: some are classes (`PlayerStore`),
+some are object literals (`SessionRepository`), some are plain functions
+(`userStore`, `tournamentStore`). New code should follow the existing
+shape of the resource it's near, not normalise across them.
+
 ## Running
 
 ```
