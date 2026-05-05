@@ -34,7 +34,7 @@ router.get("/:id", (req: Request, res: Response) => {
 });
 
 router.post("/", (req: Request, res: Response) => {
-  const result = createGame(req.body.name);
+  const result = createGame({ name: req.body.name, genre: req.body.genre });
   if (!result.ok) return badRequest(res, result.error);
   res.status(StatusCodes.CREATED).json(result.game);
 });
