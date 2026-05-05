@@ -1,6 +1,10 @@
 # Changelog
 
 ## Unreleased
+- /sessions: ?gameId filter
+- /players: ?q= search
+- /me/sessions
+- /games/by-genre/:genre
 - in-process events (`session.started`, `session.ended`)
 - /stats summary + by-game (no cache — invalidation got messy)
 - /players/import (csv) and /players/export.csv
