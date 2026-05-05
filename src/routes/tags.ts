@@ -9,7 +9,7 @@ router.get("/", (_req: Request, res: Response) => {
   res.json(listTags());
 });
 
-const VALID_COLORS = ["red", "blue", "green", "yellow", "purple", "orange"];
+const VALID_COLORS = ["red", "blue", "green", "yellow", "purple", "orange", "pink"];
 
 router.post("/", (req: Request, res: Response) => {
   const { name, color } = req.body;
