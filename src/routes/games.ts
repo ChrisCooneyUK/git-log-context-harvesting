@@ -5,6 +5,7 @@ import { notFound, badRequest } from "../lib/respond";
 import { loadGames, saveGames } from "../gameStore";
 import { nextId } from "../lib/id";
 import { createGame } from "../useCases/createGame";
+import { getGameDetail } from "../useCases/getGameDetail";
 
 const router = Router();
 
@@ -27,18 +28,9 @@ router.get("/top-rated", (_req: Request, res: Response) => {
 });
 
 router.get("/:id", (req: Request, res: Response) => {
-  const games = loadGames();
-  const game = games.find((g) => g.id === parseInt(req.params.id));
-  if (!game) return notFound(res, "game");
-  const { loadRatings } = require("../lib/ratingsData");
-  const { average } = require("../lib/average");
-  const { tagsForGame } = require("../tagStore");
-  const ratings = loadRatings().filter((r: any) => r.gameId === game.id);
-  res.json({
-    ...game,
-    avgRating: average(ratings.map((r: any) => r.score)),
-    tags: tagsForGame(game.id)
-  });
+  const detail = getGameDetail(parseInt(req.params.id));
+  if (!detail) return notFound(res, "game");
+  res.json(detail);
 });
 
 router.post("/", (req: Request, res: Response) => {
