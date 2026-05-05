@@ -3,6 +3,7 @@ import { SessionRepository } from "../sessionRepository";
 import { durationMinutes } from "../lib/duration";
 import { startSession } from "../useCases/startSession";
 import { endSession } from "../useCases/endSession";
+import { listActiveSessions } from "../useCases/listActiveSessions";
 
 const router = Router();
 // TODO: decide which session routes need auth — see #42
@@ -12,8 +13,7 @@ router.get("/", (_req: Request, res: Response) => {
 });
 
 router.get("/active", (_req: Request, res: Response) => {
-  const all = SessionRepository.all();
-  res.json(all.filter(s => !s.endedAt));
+  res.json(listActiveSessions());
 });
 
 router.get("/:id", (req: Request, res: Response) => {
