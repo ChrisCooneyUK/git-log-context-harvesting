@@ -10,6 +10,7 @@ import tagsRouter from "./routes/tags";
 import authRouter from "./routes/auth";
 import meRouter from "./routes/me";
 import tournamentsRouter from "./routes/tournaments";
+import statsRouter from "./routes/stats";
 import { requireAuth, requireAdmin } from "./middleware/auth";
 
 export function createApp() {
@@ -34,6 +35,7 @@ export function createApp() {
   app.use("/auth", authRouter);
   app.use("/me", meRouter);
   app.use("/tournaments", tournamentsRouter);
+  app.use("/stats", statsRouter);
 
   app.use((_req: Request, res: Response) => {
     res.status(404).json({ error: "not found" });
