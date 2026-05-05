@@ -4,6 +4,7 @@ import { requireAuth, requireAdmin } from "../middleware/auth";
 import { notFound, badRequest } from "../lib/respond";
 import { loadGames, saveGames } from "../gameStore";
 import { nextId } from "../lib/id";
+import { createGame } from "../useCases/createGame";
 
 const router = Router();
 
@@ -27,14 +28,9 @@ router.get("/:id", (req: Request, res: Response) => {
 });
 
 router.post("/", (req: Request, res: Response) => {
-  if (!req.body.name || typeof req.body.name !== "string") {
-    return badRequest(res, "name is required");
-  }
-  const games = loadGames();
-  const game = { id: nextId(), name: req.body.name, createdAt: new Date().toISOString() };
-  games.push(game);
-  saveGames(games);
-  res.status(StatusCodes.CREATED).json(game);
+  const result = createGame(req.body.name);
+  if (!result.ok) return badRequest(res, result.error);
+  res.status(StatusCodes.CREATED).json(result.game);
 });
 
 router.put("/:id", (req: Request, res: Response) => {
