@@ -19,6 +19,9 @@ router.post("/", (req: Request, res: Response) => {
   if (!req.body.name || typeof req.body.name !== "string") {
     return res.status(400).json({ error: "name is required" });
   }
+  if (req.body.name.length > 80) {
+    return res.status(400).json({ error: "name too long (max 80)" });
+  }
   const all = readTournaments();
   const tournament: Tournament = {
     id: all.length + 1,
