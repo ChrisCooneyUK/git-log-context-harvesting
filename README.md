@@ -45,10 +45,11 @@ docker compose up --build
 ## Sessions
 
 
-- GET /sessions
-- GET /sessions/:id
-- POST /sessions
-- DELETE /sessions/:id
+- GET /sessions (`?gameId=`)
+- GET /sessions/active
+- GET /sessions/:id (includes `durationMinutes`)
+- POST /sessions (idempotent via `Idempotency-Key`)
+- DELETE /sessions/:id (auth)
 - PATCH /sessions/:id/end
 - GET /games/:id/sessions
 
