@@ -19,6 +19,12 @@ npm run build
 npm start
 ```
 
+## Docker
+
+```
+docker compose up --build
+```
+
 ## Endpoints
 
 - GET /games
