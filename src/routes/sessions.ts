@@ -10,8 +10,13 @@ import { idempotency } from "../middleware/idempotency";
 const router = Router();
 // TODO: also require auth on POST? leaving open for the signup wizard for now
 
-router.get("/", (_req: Request, res: Response) => {
-  res.json(SessionRepository.all());
+router.get("/", (req: Request, res: Response) => {
+  let sessions = SessionRepository.all();
+  if (req.query.gameId) {
+    const gameId = parseInt(req.query.gameId as string);
+    sessions = sessions.filter(s => s.gameId === gameId);
+  }
+  res.json(sessions);
 });
 
 router.get("/active", (_req: Request, res: Response) => {
