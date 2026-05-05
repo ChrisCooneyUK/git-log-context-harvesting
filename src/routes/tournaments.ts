@@ -4,6 +4,7 @@ import { Tournament } from "../types";
 import { standings } from "../services/tournamentStandings";
 import { parseId } from "../lib/parseId";
 import { createTournamentSchema } from "../schemas/tournament";
+import { MAX_TOURNAMENT_SESSIONS } from "../constants";
 
 const router = Router();
 
@@ -49,6 +50,9 @@ router.post("/:id/sessions/:sessionId", (req: Request, res: Response) => {
   const sessionId = parseInt(req.params.sessionId);
   if (t.sessionIds.includes(sessionId)) {
     return res.status(409).json({ error: "session already attached" });
+  }
+  if (t.sessionIds.length >= MAX_TOURNAMENT_SESSIONS) {
+    return res.status(400).json({ error: `tournament full (max ${MAX_TOURNAMENT_SESSIONS})` });
   }
   t.sessionIds.push(sessionId);
   writeTournaments(all);
