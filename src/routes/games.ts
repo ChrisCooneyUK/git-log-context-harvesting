@@ -82,6 +82,11 @@ router.get("/by-tag/:tagId", (req: Request, res: Response) => {
   res.json(games.filter(g => idSet.has(g.id)));
 });
 
+router.get("/by-genre/:genre", (req: Request, res: Response) => {
+  const games = loadGames().filter(g => g.genre === req.params.genre);
+  res.json(games);
+});
+
 router.get("/:id/sessions", (req: Request, res: Response) => {
   const id = parseInt(req.params.id);
   // intentionally pulled from session repo here, not via a service
