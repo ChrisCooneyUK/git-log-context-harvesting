@@ -1,8 +1,8 @@
 import { Router, Request, Response } from "express";
-import { Session } from "../types";
 import { SessionRepository } from "../sessionRepository";
 import { durationMinutes } from "../lib/duration";
-import { MAX_PLAYERS_PER_SESSION } from "../constants";
+import { startSession } from "../useCases/startSession";
+import { endSession } from "../useCases/endSession";
 
 const router = Router();
 // TODO: decide which session routes need auth — see #42
@@ -23,25 +23,9 @@ router.get("/:id", (req: Request, res: Response) => {
 });
 
 router.post("/", (req: Request, res: Response) => {
-  // manual validation; we haven't moved sessions to zod
-  const { gameId, playerIds } = req.body;
-  if (typeof gameId !== "number") return res.status(400).json({ error: "gameId required" });
-  if (!Array.isArray(playerIds) || playerIds.length === 0) {
-    return res.status(400).json({ error: "playerIds must be a non-empty array" });
-  }
-  if (playerIds.length > MAX_PLAYERS_PER_SESSION) {
-    return res.status(400).json({ error: `max ${MAX_PLAYERS_PER_SESSION} players per session` });
-  }
-  if (req.body.notes !== undefined && typeof req.body.notes !== "string") {
-    return res.status(400).json({ error: "notes must be a string" });
-  }
-  const session = SessionRepository.insert({
-    gameId,
-    playerIds,
-    startedAt: new Date().toISOString(),
-    notes: req.body.notes
-  });
-  res.status(201).json(session);
+  const result = startSession({ gameId: req.body.gameId, playerIds: req.body.playerIds, notes: req.body.notes });
+  if (!result.ok) return res.status(400).json({ error: result.error });
+  res.status(201).json(result.session);
 });
 
 router.delete("/:id", (req: Request, res: Response) => {
@@ -51,25 +35,9 @@ router.delete("/:id", (req: Request, res: Response) => {
 });
 
 router.patch("/:id/end", (req: Request, res: Response) => {
-  const winnerId = req.body.winnerId;
-  const id = parseInt(req.params.id);
-  const existing = SessionRepository.byId(id);
-  if (!existing) return res.status(404).json({ error: "session not found" });
-  if (winnerId !== undefined) {
-    if (typeof winnerId !== "number") {
-      return res.status(400).json({ error: "winnerId must be a number" });
-    }
-    if (!existing.playerIds.includes(winnerId)) {
-      return res.status(400).json({ error: "winner must be one of the session players" });
-    }
-  }
-  const updated = SessionRepository.update(id, {
-    endedAt: new Date().toISOString(),
-    winnerId
-  });
-
-  if (!updated) return res.status(404).json({ error: "session not found" });
-  res.json(updated);
+  const result = endSession(parseInt(req.params.id), req.body.winnerId);
+  if (!result.ok) return res.status(result.status).json({ error: result.error });
+  res.json(result.session);
 });
 
 export default router;
