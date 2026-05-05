@@ -29,8 +29,13 @@ docker compose up --build
 
 - GET /games
 - GET /games/:id
-- POST /games
-- DELETE /games/:id
+- POST /games (`{ name, genre? }`)
+- PUT /games/:id
+- DELETE /games/:id (admin)
+- GET /games/top-rated
+- GET /games/by-genre/:genre
+- GET /games/by-tag/:tagId
+- GET /games/:id/sessions
 - GET /players (supports `?page=&pageSize=`)
 - GET /players/:id
 - POST /players
