@@ -79,9 +79,17 @@ If a `CLAUDE.md` already exists, the skill's refresh workflow scopes its analysi
 
 ## Why this matters
 
-Most agent context today is either generic boilerplate or stale snapshots. A `CLAUDE.md` derived from real history captures the durable signal: the decisions that survived, the experiments that didn't, the boundaries between resources, the words the team chose. That signal is what stops an agent from confidently rewriting code that was deliberately left as-is.
+The biggest available leap in agent capability today is context. A powerful model with thin context produces confident, plausible, wrong code. The same model with rich context produces work you can ship. That has driven a wave of attention into **context engineering** — vacuuming up documentation, plumbing agents into Notion or Confluence over MCP, generating onboarding guides, maintaining hand-curated `AGENTS.md` files.
 
-The cheapest place to find that signal is the place every project already maintains: the commit log.
+All of that helps. None of it solves the underlying problem: **that kind of context is not time-series.**
+
+A Notion page captures what someone believed when they wrote it. A README captures the project at one moment. A pasted decision log goes stale the day after it's pasted. When the project moves on, the context drifts silently, and *stale decisions are worse than no decisions*. They muddy the agent's reasoning and make it confidently wrong about why the code is the way it is.
+
+Git is inherently time-series. Every commit is timestamped. Every change is preserved alongside the change before it. Every removal still has a reason attached. You can ask "what changed since X" and get a precise, verifiable answer. You can see which decisions stuck and which were reverted three days later, and the agent doesn't have to guess which is current.
+
+And it works on weak inputs. **The commit messages in this repository are between three and ten words. Most are four.** There are no descriptions, no JIRA links, no carefully-curated changelog entries, no rituals enforced by a hook. Despite that, the workflow in [`SKILL.md`](./SKILL.md) extracts a high-signal `CLAUDE.md` from the log: domain vocabulary, intentional inconsistencies, partial migrations, features that were tried and removed, and concrete bugs that have happened before. The signal is in the *shape* of the history (what was added, what was reverted, what files appear together), not in the prose.
+
+You do not need a culture of careful documentation. You need a project whose authors typed half-sentences into commit messages and an agent that knows where to look. Every team already has the first; this repo is an attempt at the second.
 
 ## Files of interest
 
